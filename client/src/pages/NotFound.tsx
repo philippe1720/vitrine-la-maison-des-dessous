@@ -18,14 +18,14 @@ export default function NotFound() {
         </div>
         
         <h1 className="font-serif text-6xl font-bold text-foreground mb-4">404</h1>
-        <h2 className="font-serif text-2xl font-semibold text-primary mb-6">Perdu(e) dans le Cosmos ?</h2>
+        <h2 className="font-serif text-2xl font-semibold text-primary mb-6">Page introuvable</h2>
         
         <p className="text-muted-foreground mb-8 leading-relaxed">
-          La page que vous cherchez a derive vers une autre dimension. Laissez-nous vous guider vers des etoiles plus familieres.
+          La page que vous cherchez n'existe pas ou a ete deplacee. Revenons ensemble a l'accueil.
         </p>
 
         <Link href="/">
-          <button className="px-8 py-3 bg-primary text-primary-foreground font-medium rounded-full hover:bg-primary/90 transition-colors flex items-center justify-center gap-2 mx-auto">
+          <button data-testid="button-return-home" className="px-8 py-3 bg-primary text-primary-foreground font-medium rounded-full hover:bg-primary/90 transition-colors flex items-center justify-center gap-2 mx-auto">
             <Home className="w-4 h-4" />
             Retour a l'accueil
           </button>

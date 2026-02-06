@@ -30,9 +30,9 @@ export default function Services() {
       <div className="pt-32 pb-16 px-4 text-center relative overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/5 rounded-[100%] blur-3xl -z-10" />
         
-        <h1 className="font-serif text-5xl md:text-6xl font-bold mb-6">Nos Prestations</h1>
+        <h1 className="font-serif text-5xl md:text-6xl font-bold mb-6">Mes Prestations</h1>
         <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-          Explorez notre gamme de services spirituels conçus pour apporter clarte, guerison et direction a votre parcours de vie.
+          Coaching conjugal et familial, themes numerologiques et tirage de tarot en option. Chaque accompagnement s'appuie sur la numerologie humaniste et ses fondements psychologiques.
         </p>
       </div>
       

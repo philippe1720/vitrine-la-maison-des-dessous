@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { useState } from "react";
-import { Menu, X, Star } from "lucide-react";
+import { Menu, X, Clock } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -23,11 +23,14 @@ export default function Navigation() {
         <div className="flex justify-between h-20 items-center">
           <Link href="/" className="flex items-center gap-2 group">
             <div className="p-2 rounded-full bg-primary/10 group-hover:bg-primary/20 transition-colors">
-              <Star className="w-6 h-6 text-primary animate-pulse" />
+              <Clock className="w-6 h-6 text-primary" />
             </div>
-            <span className="font-serif text-2xl font-bold tracking-wider text-foreground">
-              Aura<span className="text-primary">Mystic</span>
-            </span>
+            <div className="flex flex-col leading-tight">
+              <span className="font-serif text-lg font-bold tracking-wider text-foreground">
+                Les Portes du Temps
+              </span>
+              <span className="text-primary text-xs font-bold tracking-[0.3em]">888</span>
+            </div>
           </Link>
 
           {/* Desktop Nav */}
@@ -49,7 +52,7 @@ export default function Navigation() {
               </Link>
             ))}
             <Link href="/contact">
-              <button className="px-6 py-2 rounded-full border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300 font-medium">
+              <button data-testid="button-book-session" className="px-6 py-2 rounded-full border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300 font-medium">
                 Prendre rendez-vous
               </button>
             </Link>
@@ -58,6 +61,7 @@ export default function Navigation() {
           {/* Mobile Menu Button */}
           <div className="md:hidden">
             <button
+              data-testid="button-mobile-menu"
               onClick={() => setIsOpen(!isOpen)}
               className="text-foreground hover:text-primary transition-colors p-2"
             >

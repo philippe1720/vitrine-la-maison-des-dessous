@@ -1,7 +1,7 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { motion } from "framer-motion";
-import { Quote, Star, Heart, Moon } from "lucide-react";
+import { Quote, Heart, Brain, Users, BookOpen } from "lucide-react";
 
 export default function About() {
   return (
@@ -9,8 +9,9 @@ export default function About() {
       <Navigation />
       
       <div className="pt-32 pb-16 px-4 text-center">
-        <h1 className="font-serif text-5xl md:text-6xl font-bold mb-6">La Mystique derriere le Voile</h1>
-        <div className="w-24 h-1 bg-primary mx-auto" />
+        <h1 className="font-serif text-5xl md:text-6xl font-bold mb-6">Philippe Niard</h1>
+        <p className="text-primary text-lg tracking-wider uppercase font-medium">Coach en Relations Conjugales & Familiales</p>
+        <div className="w-24 h-1 bg-primary mx-auto mt-6" />
       </div>
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
@@ -24,19 +25,14 @@ export default function About() {
           >
             <div className="aspect-[3/4] rounded-2xl overflow-hidden relative border border-white/10 shadow-2xl">
               <img 
-                src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&q=80" 
-                alt="Portrait" 
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80" 
+                alt="Philippe Niard" 
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
               <div className="absolute bottom-8 left-8 right-8">
-                <div className="flex gap-2 mb-2 text-primary">
-                  <Star className="fill-primary w-4 h-4" />
-                  <Star className="fill-primary w-4 h-4" />
-                  <Star className="fill-primary w-4 h-4" />
-                </div>
-                <h3 className="font-serif text-2xl font-bold text-white">Elena Starweaver</h3>
-                <p className="text-primary/90 text-sm tracking-wider uppercase">Numerologue & Coach Intuitive</p>
+                <h3 className="font-serif text-2xl font-bold text-white">Philippe Niard</h3>
+                <p className="text-primary/90 text-sm tracking-wider uppercase">Numerologue Humaniste & Coach Relationnel</p>
               </div>
             </div>
             <div className="absolute -top-6 -left-6 w-24 h-24 border-t-2 border-l-2 border-primary/30 rounded-tl-3xl" />
@@ -49,29 +45,72 @@ export default function About() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="space-y-6 text-lg text-muted-foreground leading-relaxed"
           >
-            <h2 className="font-serif text-3xl text-foreground font-semibold">Mon Parcours vers les Etoiles</h2>
+            <h2 className="font-serif text-3xl text-foreground font-semibold">Mon parcours et ma vision</h2>
             <p>
-              Depuis plus de 15 ans, j'emprunte le chemin du mystique, creant un pont entre la sagesse ancestrale et la vie moderne. Mon voyage a commence lorsque j'ai decouvert le jeu de tarot de ma grand-mere dans un vieux coffret de velours — au moment ou j'ai touche les cartes, j'ai ressenti un courant electrique de reconnaissance.
+              Je suis Philippe Niard, coach specialise dans les relations conjugales et familiales. Mon outil principal est la <span className="text-primary font-medium">numerologie humaniste</span> — une approche qui se distingue clairement de la numerologie holistique ou esoterique.
             </p>
             <p>
-              Je crois que <span className="text-primary font-medium">nous ne sommes pas des accidents du hasard</span>, mais des ames intentionnelles avec un plan unique. A travers les mathematiques precises de la Numerologie et le langage archetypique du Tarot, je vous aide a lire ce plan.
+              La numerologie humaniste s'appuie sur une base psychologique solide. Elle ne predit pas l'avenir : elle eclaire vos mecanismes profonds, vos besoins relationnels et vos schemas de fonctionnement. C'est un outil de comprehension de soi au service de la relation a l'autre.
             </p>
             <p>
-              Mon approche est bienveillante mais directe. Je ne predis pas simplement l'avenir ; je vous donne les moyens de le creer. En comprenant les courants cosmiques qui influencent votre vie, vous pouvez cesser de nager a contre-courant et commencer a suivre le flux de votre destinee.
+              Mon accompagnement s'adresse aux couples qui souhaitent mieux se comprendre, aux familles en quete d'harmonie, et a toute personne desirant eclairer ses dynamiques relationnelles. Si vous le souhaitez, je peux egalement completer nos seances par un <span className="text-primary font-medium">tirage de tarot</span>, pour apporter un eclairage supplementaire.
             </p>
             
             <div className="pt-6 grid grid-cols-2 gap-6">
               <div className="bg-white/5 p-6 rounded-xl border border-white/5 hover:border-primary/30 transition-colors">
-                <Heart className="w-8 h-8 text-primary mb-3" />
-                <h4 className="font-serif font-bold text-foreground mb-1">Bienveillante</h4>
-                <p className="text-sm">Une guidance delivree avec empathie et comprehension.</p>
+                <Brain className="w-8 h-8 text-primary mb-3" />
+                <h4 className="font-serif font-bold text-foreground mb-1">Approche Psychologique</h4>
+                <p className="text-sm">La numerologie humaniste integre la dimension psychologique pour une lecture en profondeur.</p>
               </div>
               <div className="bg-white/5 p-6 rounded-xl border border-white/5 hover:border-primary/30 transition-colors">
-                <Moon className="w-8 h-8 text-primary mb-3" />
-                <h4 className="font-serif font-bold text-foreground mb-1">Intuitive</h4>
-                <p className="text-sm">Des eclairages profonds qui vont au-dela de la surface.</p>
+                <Heart className="w-8 h-8 text-primary mb-3" />
+                <h4 className="font-serif font-bold text-foreground mb-1">Ecoute Bienveillante</h4>
+                <p className="text-sm">Un espace de confiance pour explorer vos relations en toute serenite.</p>
               </div>
             </div>
+          </motion.div>
+        </div>
+
+        {/* Approach Section */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-24">
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true }}
+            className="bg-white/5 p-8 rounded-2xl border border-white/5 text-center"
+          >
+            <Users className="w-10 h-10 text-primary mx-auto mb-4" />
+            <h3 className="font-serif text-xl font-bold mb-3 text-foreground">Coaching Conjugal</h3>
+            <p className="text-muted-foreground text-sm leading-relaxed">
+              Comprendre les dynamiques de votre couple, identifier les points de friction et decouvrir les leviers d'harmonie grace a la lecture de vos nombres respectifs.
+            </p>
+          </motion.div>
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            viewport={{ once: true }}
+            className="bg-white/5 p-8 rounded-2xl border border-white/5 text-center"
+          >
+            <Heart className="w-10 h-10 text-primary mx-auto mb-4" />
+            <h3 className="font-serif text-xl font-bold mb-3 text-foreground">Coaching Familial</h3>
+            <p className="text-muted-foreground text-sm leading-relaxed">
+              Explorer les liens familiaux, comprendre les roles de chacun et favoriser une communication plus fluide entre les membres de la famille.
+            </p>
+          </motion.div>
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            viewport={{ once: true }}
+            className="bg-white/5 p-8 rounded-2xl border border-white/5 text-center"
+          >
+            <BookOpen className="w-10 h-10 text-primary mx-auto mb-4" />
+            <h3 className="font-serif text-xl font-bold mb-3 text-foreground">Tarot (Optionnel)</h3>
+            <p className="text-muted-foreground text-sm leading-relaxed">
+              En complement de la numerologie, le tarot peut offrir un eclairage supplementaire sur une situation ou une question specifique si vous le souhaitez.
+            </p>
           </motion.div>
         </div>
         
@@ -81,9 +120,10 @@ export default function About() {
           
           <div className="relative z-10 max-w-3xl mx-auto">
             <h2 className="font-serif text-3xl md:text-4xl font-bold mb-8">Ma Philosophie</h2>
-            <p className="text-xl md:text-2xl font-serif italic text-muted-foreground leading-relaxed">
-              "Les etoiles peuvent nous impulser, mais elles ne nous contraignent pas. La conscience est la cle qui transforme le destin en destinee."
+            <p className="text-xl md:text-2xl font-serif italic text-muted-foreground leading-relaxed mb-6">
+              "La numerologie humaniste ne vous dit pas qui vous etes — elle vous aide a comprendre comment vous fonctionnez, pour mieux vivre avec vous-meme et avec les autres."
             </p>
+            <p className="text-muted-foreground">— Philippe Niard</p>
           </div>
         </div>
       </div>

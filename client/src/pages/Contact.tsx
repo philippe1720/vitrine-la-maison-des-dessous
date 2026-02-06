@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useLocation } from "wouter";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -46,7 +45,7 @@ export default function Contact() {
       <div className="pt-32 pb-12 text-center">
         <h1 className="font-serif text-5xl md:text-6xl font-bold mb-6">Contactez-moi</h1>
         <p className="text-muted-foreground max-w-xl mx-auto">
-          Vous avez des questions ou vous souhaitez reserver une seance ? Envoyez-moi un message et je vous repondrai sous 24 heures.
+          Vous souhaitez prendre rendez-vous ou en savoir plus sur mon accompagnement ? Envoyez-moi un message et je vous repondrai dans les meilleurs delais.
         </p>
       </div>
       
@@ -63,7 +62,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <h5 className="font-medium text-foreground">Email</h5>
-                    <p className="text-muted-foreground">hello@auramystic.com</p>
+                    <p className="text-muted-foreground" data-testid="text-email">contact@lesportesdutemps888.fr</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -72,7 +71,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <h5 className="font-medium text-foreground">Telephone</h5>
-                    <p className="text-muted-foreground">+33 6 12 34 56 78</p>
+                    <p className="text-muted-foreground" data-testid="text-phone">Sur rendez-vous</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -80,8 +79,8 @@ export default function Contact() {
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <h5 className="font-medium text-foreground">Localisation</h5>
-                    <p className="text-muted-foreground">Seances en ligne partout dans le monde<br/>En presentiel : Paris, France</p>
+                    <h5 className="font-medium text-foreground">Consultations</h5>
+                    <p className="text-muted-foreground" data-testid="text-location">En ligne (visio) ou en presentiel</p>
                   </div>
                 </div>
               </div>
@@ -94,7 +93,7 @@ export default function Contact() {
                 className="w-full h-full object-cover opacity-60 hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 flex items-center justify-center bg-black/40">
-                <p className="text-white font-serif text-xl font-bold italic">"L'univers est toujours a l'ecoute."</p>
+                <p className="text-white font-serif text-xl font-bold italic px-4 text-center">"Chaque nombre porte en lui une cle de comprehension."</p>
               </div>
             </div>
           </div>
@@ -112,7 +111,7 @@ export default function Contact() {
                     <FormItem>
                       <FormLabel>Nom</FormLabel>
                       <FormControl>
-                        <Input placeholder="Votre nom complet" {...field} className="bg-background/50 border-white/10 focus:border-primary" />
+                        <Input data-testid="input-name" placeholder="Votre nom complet" {...field} className="bg-background/50 border-white/10 focus:border-primary" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -126,7 +125,7 @@ export default function Contact() {
                     <FormItem>
                       <FormLabel>Email</FormLabel>
                       <FormControl>
-                        <Input type="email" placeholder="votre@email.com" {...field} className="bg-background/50 border-white/10 focus:border-primary" />
+                        <Input data-testid="input-email" type="email" placeholder="votre@email.com" {...field} className="bg-background/50 border-white/10 focus:border-primary" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -141,14 +140,15 @@ export default function Contact() {
                       <FormLabel>Service souhaite (Optionnel)</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value || undefined}>
                         <FormControl>
-                          <SelectTrigger className="bg-background/50 border-white/10 focus:border-primary">
+                          <SelectTrigger data-testid="select-service" className="bg-background/50 border-white/10 focus:border-primary">
                             <SelectValue placeholder="Choisir un service..." />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <SelectItem value="numerology">Theme Numerologique</SelectItem>
+                          <SelectItem value="coaching-conjugal">Coaching Conjugal</SelectItem>
+                          <SelectItem value="coaching-familial">Coaching Familial</SelectItem>
+                          <SelectItem value="numerologie">Theme Numerologique</SelectItem>
                           <SelectItem value="tarot">Tirage de Tarot</SelectItem>
-                          <SelectItem value="coaching">Coaching Spirituel</SelectItem>
                           <SelectItem value="other">Autre / Demande generale</SelectItem>
                         </SelectContent>
                       </Select>
@@ -165,7 +165,8 @@ export default function Contact() {
                       <FormLabel>Message</FormLabel>
                       <FormControl>
                         <Textarea 
-                          placeholder="Comment puis-je vous accompagner dans votre parcours ?" 
+                          data-testid="input-message"
+                          placeholder="Decrivez votre situation ou votre demande..." 
                           className="min-h-[120px] bg-background/50 border-white/10 focus:border-primary"
                           {...field} 
                         />
@@ -176,6 +177,7 @@ export default function Contact() {
                 />
                 
                 <button
+                  data-testid="button-submit"
                   type="submit"
                   disabled={isPending}
                   className="w-full py-4 bg-primary text-primary-foreground font-bold rounded-lg hover:bg-primary/90 transition-all shadow-lg flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"

@@ -55,63 +55,81 @@ async function seedDatabase() {
   const existingServices = await storage.getServices();
   if (existingServices.length === 0) {
     await storage.createService({
-      title: "Lecture Complète du Thème Numérologique",
-      description: "Découvrez votre chemin de vie, vos défis et vos potentiels cachés à travers une analyse complète de votre date de naissance et de vos prénoms. Une séance approfondie pour éclairer votre destinée.",
-      price: "120€",
+      title: "Coaching Conjugal par la Numerologie",
+      description: "Un accompagnement personnalise pour les couples. Grace a la numerologie humaniste, nous analysons vos chemins de vie respectifs, vos compatibilites et vos zones de friction pour construire une relation plus harmonieuse et epanouissante.",
+      price: "120\u20ac",
       duration: "90 min",
-      category: "numerology",
-      imageUrl: "https://images.unsplash.com/photo-1515511856132-758f69165150?auto=format&fit=crop&q=80"
+      category: "coaching",
+      imageUrl: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&q=80"
     });
     
     await storage.createService({
-      title: "Tirage Tarot Guidance",
-      description: "Une séance de cartomancie pour répondre à vos questions du moment. Que ce soit pour l'amour, le travail ou un choix difficile, les cartes vous guideront vers la clarté.",
-      price: "80€",
+      title: "Coaching Familial Numerologique",
+      description: "Explorez les dynamiques de votre famille a travers la lecture des nombres de chaque membre. Comprenez les roles, les tensions et les forces de votre cellule familiale pour favoriser une communication plus fluide et des liens plus forts.",
+      price: "140\u20ac",
+      duration: "2h",
+      category: "coaching",
+      imageUrl: "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&q=80"
+    });
+
+    await storage.createService({
+      title: "Theme Numerologique Complet",
+      description: "Decouvrez votre chemin de vie, votre annee personnelle, vos defis et vos potentiels caches. La numerologie humaniste, avec sa dimension psychologique, revele vos mecanismes profonds et vous donne les cles pour mieux vous comprendre.",
+      price: "100\u20ac",
+      duration: "75 min",
+      category: "numerology",
+      imageUrl: "https://images.unsplash.com/photo-1515511856132-758f69165150?auto=format&fit=crop&q=80"
+    });
+
+    await storage.createService({
+      title: "Compatibilite de Couple",
+      description: "Analysez la compatibilite numerologique de votre couple. Comprenez comment vos nombres interagissent, ou se trouvent vos forces communes et quels sont les points de vigilance pour une relation durable.",
+      price: "110\u20ac",
       duration: "60 min",
+      category: "numerology",
+      imageUrl: "https://images.unsplash.com/photo-1620215984620-8c2900976269?auto=format&fit=crop&q=80"
+    });
+
+    await storage.createService({
+      title: "Tirage de Tarot",
+      description: "Si vous le souhaitez, en complement de la numerologie, je propose un tirage de tarot pour eclairer une situation specifique, une question ou un choix important. Un outil intuitif au service de votre reflexion.",
+      price: "70\u20ac",
+      duration: "45 min",
       category: "cartomancy",
       imageUrl: "https://images.unsplash.com/photo-1596701062351-8c2c14d1fdd0?auto=format&fit=crop&q=80"
     });
 
     await storage.createService({
-      title: "Coaching Spirituel Mensuel",
-      description: "Un accompagnement personnalisé sur un mois pour travailler sur vos blocages et aligner vos actions avec votre mission d'âme. Inclut 2 séances et un suivi.",
-      price: "250€",
-      duration: "1 mois",
+      title: "Suivi Personnalise (3 seances)",
+      description: "Un accompagnement sur la duree pour travailler en profondeur vos problematiques relationnelles. Trois seances de numerologie humaniste avec un suivi entre chaque rendez-vous pour ancrer les prises de conscience.",
+      price: "300\u20ac",
+      duration: "3 x 75 min",
       category: "coaching",
       imageUrl: "https://images.unsplash.com/photo-1505535162959-9bbcb4ab22d6?auto=format&fit=crop&q=80"
-    });
-
-    await storage.createService({
-      title: "Numérologie de Couple",
-      description: "Analysez la compatibilité de vos chemins de vie. Comprenez les forces de votre relation et les défis à surmonter ensemble.",
-      price: "150€",
-      duration: "90 min",
-      category: "numerology",
-      imageUrl: "https://images.unsplash.com/photo-1620215984620-8c2900976269?auto=format&fit=crop&q=80"
     });
   }
 
   const existingTestimonials = await storage.getTestimonials();
   if (existingTestimonials.length === 0) {
     await storage.createTestimonial({
-      name: "Sophie L.",
-      content: "La lecture de mon thème a été une révélation. J'ai enfin compris pourquoi je répétais certains schémas. Merci pour cette bienveillance !",
+      name: "Sophie et Marc L.",
+      content: "Philippe a su mettre des mots sur ce que nous ressentions sans pouvoir l'exprimer. La lecture de nos chemins de vie respectifs nous a permis de comprendre pourquoi nous bloquions sur certains sujets. Depuis, notre communication a completement change.",
       rating: 5,
-      role: "Cliente Numérologie"
+      role: "Coaching Conjugal"
     });
 
     await storage.createTestimonial({
-      name: "Marc D.",
-      content: "J'étais sceptique, mais le tirage a mis le doigt exactement sur ma situation professionnelle actuelle. Les conseils m'ont beaucoup aidé.",
+      name: "Catherine D.",
+      content: "J'etais sceptique sur la numerologie, mais l'approche de Philippe est tellement ancree dans la psychologie que c'est devenu un veritable outil de comprehension de ma famille. Les dynamiques entre mes enfants et moi sont bien plus claires maintenant.",
       rating: 5,
-      role: "Client Cartomancie"
+      role: "Coaching Familial"
     });
 
     await storage.createTestimonial({
-      name: "Julie A.",
-      content: "Une approche douce et très professionnelle. Je me sens beaucoup plus sereine face à l'avenir après notre séance.",
-      rating: 4,
-      role: "Cliente Coaching"
+      name: "Laurent et Nathalie B.",
+      content: "Nous etions au bord de la separation. Le theme numerologique de couple que Philippe a realise nous a ouvert les yeux sur nos modes de fonctionnement complementaires. Un grand merci pour cette approche bienveillante et eclairante.",
+      rating: 5,
+      role: "Compatibilite de Couple"
     });
   }
 }
