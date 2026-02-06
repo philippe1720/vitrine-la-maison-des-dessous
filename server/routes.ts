@@ -3,6 +3,7 @@ import type { Server } from "http";
 import { storage } from "./storage";
 import { api, tarotInputSchema } from "@shared/routes";
 import { z } from "zod";
+import { sendBookingNotification } from "./email";
 
 const TAROT_CARDS = [
   { name: "Le Bateleur", image: "magician", upright: "Nouveau depart, initiative, creativite et potentiel. Vous avez toutes les ressources en main.", reversed: "Manque de confiance, hesitation, potentiel non exploite. Il est temps d'oser." },
@@ -258,6 +259,16 @@ export async function registerRoutes(
         startTime,
         endTime,
       });
+
+      sendBookingNotification({
+        clientName,
+        clientEmail,
+        serviceName: service.title,
+        servicePrice: service.price,
+        bookingDate,
+        startTime,
+        endTime,
+      }).catch(err => console.error("Email notification error:", err));
 
       res.status(201).json({
         booking,
