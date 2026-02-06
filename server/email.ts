@@ -1,12 +1,12 @@
 import nodemailer from "nodemailer";
 
-const OWNER_EMAIL = "philippeniard@gmail.com";
-const OWNER_PHONE = "06 59 74 70 88";
+const SENDER_EMAIL = "loulouniard17@gmail.com";
+const NOTIFY_EMAIL = "philippeniard@gmail.com";
 
 const transporter = nodemailer.createTransport({
   service: "gmail",
   auth: {
-    user: OWNER_EMAIL,
+    user: SENDER_EMAIL,
     pass: process.env.GMAIL_APP_PASSWORD,
   },
 });
@@ -67,8 +67,8 @@ export async function sendBookingNotification(data: BookingNotificationData): Pr
 
   try {
     await transporter.sendMail({
-      from: `"Les Portes du Temps 888" <${OWNER_EMAIL}>`,
-      to: OWNER_EMAIL,
+      from: `"Les Portes du Temps 888" <${SENDER_EMAIL}>`,
+      to: NOTIFY_EMAIL,
       subject: `Nouvelle reservation : ${data.clientName} — ${data.serviceName} le ${formattedDate}`,
       html: htmlContent,
     });
