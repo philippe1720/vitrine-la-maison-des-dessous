@@ -2,6 +2,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { motion } from "framer-motion";
 import { Quote, Heart, Brain, Users, BookOpen } from "lucide-react";
+import philippePhoto from "@assets/image_1770387174719.png";
 
 export default function About() {
   return (
@@ -25,7 +26,7 @@ export default function About() {
           >
             <div className="aspect-[3/4] rounded-2xl overflow-hidden relative border border-white/10 shadow-2xl">
               <img 
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80" 
+                src={philippePhoto} 
                 alt="Philippe Niard" 
                 className="w-full h-full object-cover"
               />
