@@ -1,7 +1,6 @@
-import { Link } from "wouter";
 import { Service } from "@shared/schema";
 import { motion } from "framer-motion";
-import { Sparkles, CreditCard } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const categoryLabels: Record<string, string> = {
@@ -58,7 +57,7 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
           </div>
         </div>
         
-        <div className="flex flex-col gap-2 mt-6">
+        <div className="mt-6">
           {service.stripePaymentLink && (
             <a
               href={service.stripePaymentLink}
@@ -67,21 +66,11 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
               data-testid={`button-pay-${service.id}`}
             >
               <Button className="w-full">
-                <CreditCard className="w-4 h-4" />
-                Reserver et payer
+                <Sparkles className="w-4 h-4" />
+                Prendre rendez-vous
               </Button>
             </a>
           )}
-          
-          <Link href={`/contact?service=${encodeURIComponent(service.title)}`}>
-            <button
-              data-testid={`button-contact-${service.id}`}
-              className="w-full py-3 rounded-lg bg-white/5 hover:bg-primary hover:text-primary-foreground text-foreground border border-white/10 hover:border-primary transition-all duration-300 flex items-center justify-center gap-2 font-medium"
-            >
-              <Sparkles className="w-4 h-4" />
-              Me contacter
-            </button>
-          </Link>
         </div>
       </div>
     </motion.div>
