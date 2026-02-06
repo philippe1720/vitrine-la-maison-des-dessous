@@ -3,6 +3,9 @@ import type { Server } from "http";
 import { storage } from "./storage";
 import { api, tarotInputSchema } from "@shared/routes";
 import { z } from "zod";
+import { getUncachableStripeClient } from "./stripeClient";
+import { db } from "./db";
+import { sql } from "drizzle-orm";
 
 const TAROT_CARDS = [
   { name: "Le Bateleur", image: "magician", upright: "Nouveau depart, initiative, creativite et potentiel. Vous avez toutes les ressources en main.", reversed: "Manque de confiance, hesitation, potentiel non exploite. Il est temps d'oser." },
@@ -154,6 +157,81 @@ export async function registerRoutes(
     const email = decodeURIComponent(req.params.email);
     const count = await storage.getTarotReadingCountByEmail(email);
     res.json({ count });
+  });
+
+  // Stripe: list products with prices
+  app.get("/api/stripe/products", async (_req, res) => {
+    try {
+      const result = await db.execute(sql`
+        SELECT 
+          p.id as product_id,
+          p.name as product_name,
+          p.description as product_description,
+          p.active as product_active,
+          p.metadata as product_metadata,
+          pr.id as price_id,
+          pr.unit_amount,
+          pr.currency,
+          pr.recurring,
+          pr.active as price_active
+        FROM stripe.products p
+        LEFT JOIN stripe.prices pr ON pr.product = p.id AND pr.active = true
+        WHERE p.active = true
+        ORDER BY p.id, pr.unit_amount
+      `);
+
+      const productsMap = new Map();
+      for (const row of result.rows as any[]) {
+        if (!productsMap.has(row.product_id)) {
+          productsMap.set(row.product_id, {
+            id: row.product_id,
+            name: row.product_name,
+            description: row.product_description,
+            metadata: row.product_metadata,
+            prices: []
+          });
+        }
+        if (row.price_id) {
+          productsMap.get(row.product_id).prices.push({
+            id: row.price_id,
+            unit_amount: row.unit_amount,
+            currency: row.currency,
+            recurring: row.recurring,
+          });
+        }
+      }
+
+      res.json({ data: Array.from(productsMap.values()) });
+    } catch (error) {
+      console.error('Error listing Stripe products:', error);
+      res.json({ data: [] });
+    }
+  });
+
+  // Stripe: create checkout session for one-time payment
+  app.post("/api/stripe/checkout", async (req, res) => {
+    try {
+      const { priceId } = req.body;
+      if (!priceId) {
+        return res.status(400).json({ error: "priceId is required" });
+      }
+
+      const stripe = await getUncachableStripeClient();
+      const baseUrl = `${req.protocol}://${req.get('host')}`;
+
+      const session = await stripe.checkout.sessions.create({
+        payment_method_types: ['card'],
+        line_items: [{ price: priceId, quantity: 1 }],
+        mode: 'payment',
+        success_url: `${baseUrl}/contact?success=true`,
+        cancel_url: `${baseUrl}/services?cancelled=true`,
+      });
+
+      res.json({ url: session.url });
+    } catch (error: any) {
+      console.error('Checkout error:', error.message);
+      res.status(500).json({ error: 'Failed to create checkout session' });
+    }
   });
 
   await seedDatabase();

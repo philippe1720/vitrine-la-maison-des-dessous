@@ -4,6 +4,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import ServiceCard from "@/components/ServiceCard";
 import { useServices } from "@/hooks/use-services";
+import { useQuery } from "@tanstack/react-query";
 import { Sparkles, Loader2 } from "lucide-react";
 
 const categoryLabels: Record<string, string> = {
@@ -15,6 +16,9 @@ const categoryLabels: Record<string, string> = {
 
 export default function Services() {
   const { data: services, isLoading } = useServices();
+  const { data: stripeData } = useQuery<{ data: any[] }>({
+    queryKey: ["/api/stripe/products"],
+  });
   const [filter, setFilter] = useState<string>("all");
   
   const categories = ["all", "numerology", "cartomancy", "coaching"];
@@ -37,12 +41,12 @@ export default function Services() {
       </div>
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 w-full">
-        {/* Filter Tabs */}
         <div className="flex flex-wrap justify-center gap-4 mb-16">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setFilter(cat)}
+              data-testid={`button-filter-${cat}`}
               className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 border ${
                 filter === cat 
                   ? "bg-primary text-primary-foreground border-primary" 
@@ -54,7 +58,6 @@ export default function Services() {
           ))}
         </div>
         
-        {/* Services Grid */}
         {isLoading ? (
           <div className="flex justify-center py-20">
             <Loader2 className="w-10 h-10 text-primary animate-spin" />
@@ -62,7 +65,7 @@ export default function Services() {
         ) : filteredServices.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredServices.map((service, index) => (
-              <ServiceCard key={service.id} service={service} index={index} />
+              <ServiceCard key={service.id} service={service} index={index} stripeProducts={stripeData?.data} />
             ))}
           </div>
         ) : (
