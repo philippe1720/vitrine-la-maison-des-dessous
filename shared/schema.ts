@@ -8,8 +8,9 @@ export const services = pgTable("services", {
   description: text("description").notNull(),
   price: text("price").notNull(),
   duration: text("duration").notNull(),
-  category: text("category").notNull(), // 'numerology' or 'cartomancy' or 'coaching'
+  category: text("category").notNull(),
   imageUrl: text("image_url").notNull(),
+  stripePaymentLink: text("stripe_payment_link"),
 });
 
 export const testimonials = pgTable("testimonials", {

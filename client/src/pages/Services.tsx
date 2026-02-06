@@ -4,7 +4,6 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import ServiceCard from "@/components/ServiceCard";
 import { useServices } from "@/hooks/use-services";
-import { useQuery } from "@tanstack/react-query";
 import { Sparkles, Loader2 } from "lucide-react";
 
 const categoryLabels: Record<string, string> = {
@@ -16,9 +15,6 @@ const categoryLabels: Record<string, string> = {
 
 export default function Services() {
   const { data: services, isLoading } = useServices();
-  const { data: stripeData } = useQuery<{ data: any[] }>({
-    queryKey: ["/api/stripe/products"],
-  });
   const [filter, setFilter] = useState<string>("all");
   
   const categories = ["all", "numerology", "cartomancy", "coaching"];
@@ -65,7 +61,7 @@ export default function Services() {
         ) : filteredServices.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredServices.map((service, index) => (
-              <ServiceCard key={service.id} service={service} index={index} stripeProducts={stripeData?.data} />
+              <ServiceCard key={service.id} service={service} index={index} />
             ))}
           </div>
         ) : (

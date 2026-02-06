@@ -3,9 +3,6 @@ import type { Server } from "http";
 import { storage } from "./storage";
 import { api, tarotInputSchema } from "@shared/routes";
 import { z } from "zod";
-import { getUncachableStripeClient } from "./stripeClient";
-import { db } from "./db";
-import { sql } from "drizzle-orm";
 
 const TAROT_CARDS = [
   { name: "Le Bateleur", image: "magician", upright: "Nouveau depart, initiative, creativite et potentiel. Vous avez toutes les ressources en main.", reversed: "Manque de confiance, hesitation, potentiel non exploite. Il est temps d'oser." },
@@ -159,81 +156,6 @@ export async function registerRoutes(
     res.json({ count });
   });
 
-  // Stripe: list products with prices
-  app.get("/api/stripe/products", async (_req, res) => {
-    try {
-      const result = await db.execute(sql`
-        SELECT 
-          p.id as product_id,
-          p.name as product_name,
-          p.description as product_description,
-          p.active as product_active,
-          p.metadata as product_metadata,
-          pr.id as price_id,
-          pr.unit_amount,
-          pr.currency,
-          pr.recurring,
-          pr.active as price_active
-        FROM stripe.products p
-        LEFT JOIN stripe.prices pr ON pr.product = p.id AND pr.active = true
-        WHERE p.active = true
-        ORDER BY p.id, pr.unit_amount
-      `);
-
-      const productsMap = new Map();
-      for (const row of result.rows as any[]) {
-        if (!productsMap.has(row.product_id)) {
-          productsMap.set(row.product_id, {
-            id: row.product_id,
-            name: row.product_name,
-            description: row.product_description,
-            metadata: row.product_metadata,
-            prices: []
-          });
-        }
-        if (row.price_id) {
-          productsMap.get(row.product_id).prices.push({
-            id: row.price_id,
-            unit_amount: row.unit_amount,
-            currency: row.currency,
-            recurring: row.recurring,
-          });
-        }
-      }
-
-      res.json({ data: Array.from(productsMap.values()) });
-    } catch (error) {
-      console.error('Error listing Stripe products:', error);
-      res.json({ data: [] });
-    }
-  });
-
-  // Stripe: create checkout session for one-time payment
-  app.post("/api/stripe/checkout", async (req, res) => {
-    try {
-      const { priceId } = req.body;
-      if (!priceId) {
-        return res.status(400).json({ error: "priceId is required" });
-      }
-
-      const stripe = await getUncachableStripeClient();
-      const baseUrl = `${req.protocol}://${req.get('host')}`;
-
-      const session = await stripe.checkout.sessions.create({
-        payment_method_types: ['card'],
-        line_items: [{ price: priceId, quantity: 1 }],
-        mode: 'payment',
-        success_url: `${baseUrl}/contact?success=true`,
-        cancel_url: `${baseUrl}/services?cancelled=true`,
-      });
-
-      res.json({ url: session.url });
-    } catch (error: any) {
-      console.error('Checkout error:', error.message);
-      res.status(500).json({ error: 'Failed to create checkout session' });
-    }
-  });
-
   await seedDatabase();
 
   return httpServer;
@@ -243,57 +165,63 @@ async function seedDatabase() {
   const existingServices = await storage.getServices();
   if (existingServices.length === 0) {
     await storage.createService({
-      title: "Coaching Conjugal par la Numerologie",
+      title: "Coaching Conjugal",
       description: "Un accompagnement personnalise pour les couples. Grace a la numerologie humaniste, nous analysons vos chemins de vie respectifs, vos compatibilites et vos zones de friction pour construire une relation plus harmonieuse et epanouissante.",
-      price: "120\u20ac",
+      price: "120 \u20ac",
       duration: "90 min",
       category: "coaching",
-      imageUrl: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&q=80"
+      imageUrl: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&q=80",
+      stripePaymentLink: "https://buy.stripe.com/aFadR9bz27rfgKNdXves008",
     });
-    
+
     await storage.createService({
       title: "Coaching Familial Numerologique",
       description: "Explorez les dynamiques de votre famille a travers la lecture des nombres de chaque membre. Comprenez les roles, les tensions et les forces de votre cellule familiale pour favoriser une communication plus fluide et des liens plus forts.",
-      price: "140\u20ac",
+      price: "140 \u20ac",
       duration: "2h",
       category: "coaching",
-      imageUrl: "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&q=80"
+      imageUrl: "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&q=80",
+      stripePaymentLink: "https://buy.stripe.com/7sYcN5cD6fXLfGJ2eNes009",
     });
 
     await storage.createService({
       title: "Theme Numerologique Complet",
       description: "Decouvrez votre chemin de vie, votre annee personnelle, vos defis et vos potentiels caches. La numerologie humaniste, avec sa dimension psychologique, revele vos mecanismes profonds et vous donne les cles pour mieux vous comprendre.",
-      price: "100\u20ac",
+      price: "100 \u20ac",
       duration: "75 min",
       category: "numerology",
-      imageUrl: "https://images.unsplash.com/photo-1515511856132-758f69165150?auto=format&fit=crop&q=80"
+      imageUrl: "https://images.unsplash.com/photo-1515511856132-758f69165150?auto=format&fit=crop&q=80",
+      stripePaymentLink: "https://buy.stripe.com/3cscO86FFfDEapG7sv",
     });
 
     await storage.createService({
-      title: "Compatibilite de Couple",
-      description: "Analysez la compatibilite numerologique de votre couple. Comprenez comment vos nombres interagissent, ou se trouvent vos forces communes et quels sont les points de vigilance pour une relation durable.",
-      price: "110\u20ac",
+      title: "Numerologie Personnalisee",
+      description: "Un accompagnement sur mesure qui explore en profondeur votre profil numerologique. Chemin de vie, annee personnelle et cycles : tous les aspects sont analyses pour vous donner des cles concretes de comprehension et d'evolution.",
+      price: "80 \u20ac",
       duration: "60 min",
       category: "numerology",
-      imageUrl: "https://images.unsplash.com/photo-1620215984620-8c2900976269?auto=format&fit=crop&q=80"
+      imageUrl: "https://images.unsplash.com/photo-1620215984620-8c2900976269?auto=format&fit=crop&q=80",
+      stripePaymentLink: "https://buy.stripe.com/6oEdSc1ll0IK0P628a",
     });
 
     await storage.createService({
-      title: "Tirage de Tarot",
-      description: "Si vous le souhaitez, en complement de la numerologie, je propose un tirage de tarot pour eclairer une situation specifique, une question ou un choix important. Un outil intuitif au service de votre reflexion.",
-      price: "70\u20ac",
-      duration: "45 min",
+      title: "Consultation Cartomancie 60 min",
+      description: "Une consultation complete de cartomancie pour eclairer une situation specifique, une question ou un choix important. Un outil intuitif au service de votre reflexion et de votre cheminement personnel.",
+      price: "70 \u20ac",
+      duration: "60 min",
       category: "cartomancy",
-      imageUrl: "https://images.unsplash.com/photo-1596701062351-8c2c14d1fdd0?auto=format&fit=crop&q=80"
+      imageUrl: "https://images.unsplash.com/photo-1596701062351-8c2c14d1fdd0?auto=format&fit=crop&q=80",
+      stripePaymentLink: "https://buy.stripe.com/00g3dy1llbnoeFW3cd",
     });
 
     await storage.createService({
-      title: "Suivi Personnalise (3 seances)",
-      description: "Un accompagnement sur la duree pour travailler en profondeur vos problematiques relationnelles. Trois seances de numerologie humaniste avec un suivi entre chaque rendez-vous pour ancrer les prises de conscience.",
-      price: "300\u20ac",
-      duration: "3 x 75 min",
-      category: "coaching",
-      imageUrl: "https://images.unsplash.com/photo-1505535162959-9bbcb4ab22d6?auto=format&fit=crop&q=80"
+      title: "Consultation Cartomancie 30 min",
+      description: "Une consultation express de cartomancie pour une question precise. Ideal pour un eclairage rapide sur une situation ou un choix a faire.",
+      price: "40 \u20ac",
+      duration: "30 min",
+      category: "cartomancy",
+      imageUrl: "https://images.unsplash.com/photo-1596701062351-8c2c14d1fdd0?auto=format&fit=crop&q=80",
+      stripePaymentLink: "https://buy.stripe.com/8wM4hCe871MO9lC000",
     });
   }
 

@@ -9,14 +9,10 @@ import LifePathCalculator from "@/components/LifePathCalculator";
 import TarotDrawing from "@/components/TarotDrawing";
 import { useServices } from "@/hooks/use-services";
 import { useTestimonials } from "@/hooks/use-testimonials";
-import { useQuery } from "@tanstack/react-query";
 
 export default function Home() {
   const { data: services, isLoading: isLoadingServices } = useServices();
   const { data: testimonials } = useTestimonials();
-  const { data: stripeData } = useQuery<{ data: any[] }>({
-    queryKey: ["/api/stripe/products"],
-  });
   
   const featuredServices = services?.slice(0, 3) || [];
 
@@ -150,7 +146,7 @@ export default function Home() {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {featuredServices.map((service, index) => (
-                <ServiceCard key={service.id} service={service} index={index} stripeProducts={stripeData?.data} />
+                <ServiceCard key={service.id} service={service} index={index} />
               ))}
             </div>
           )}

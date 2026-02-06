@@ -1,10 +1,8 @@
 import { Link } from "wouter";
 import { Service } from "@shared/schema";
 import { motion } from "framer-motion";
-import { Sparkles, CreditCard, Loader2 } from "lucide-react";
+import { Sparkles, CreditCard } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useState } from "react";
-import { apiRequest } from "@/lib/queryClient";
 
 const categoryLabels: Record<string, string> = {
   numerology: "Numerologie",
@@ -12,42 +10,12 @@ const categoryLabels: Record<string, string> = {
   coaching: "Coaching",
 };
 
-interface StripeProduct {
-  id: string;
-  name: string;
-  description: string;
-  metadata: any;
-  prices: { id: string; unit_amount: number; currency: string; recurring: any }[];
-}
-
 interface ServiceCardProps {
   service: Service;
   index: number;
-  stripeProducts?: StripeProduct[];
 }
 
-export default function ServiceCard({ service, index, stripeProducts }: ServiceCardProps) {
-  const [isCheckingOut, setIsCheckingOut] = useState(false);
-
-  const matchedProduct = stripeProducts?.find(p => 
-    p.name.toLowerCase().trim() === service.title.toLowerCase().trim()
-  );
-
-  const handleCheckout = async (priceId: string) => {
-    setIsCheckingOut(true);
-    try {
-      const res = await apiRequest("POST", "/api/stripe/checkout", { priceId });
-      const data = await res.json();
-      if (data.url) {
-        window.location.href = data.url;
-      }
-    } catch (error) {
-      console.error("Checkout error:", error);
-    } finally {
-      setIsCheckingOut(false);
-    }
-  };
-
+export default function ServiceCard({ service, index }: ServiceCardProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -91,29 +59,27 @@ export default function ServiceCard({ service, index, stripeProducts }: ServiceC
         </div>
         
         <div className="flex flex-col gap-2 mt-6">
-          {matchedProduct && matchedProduct.prices.length > 0 && (
-            <Button
+          {service.stripePaymentLink && (
+            <a
+              href={service.stripePaymentLink}
+              target="_blank"
+              rel="noopener noreferrer"
               data-testid={`button-pay-${service.id}`}
-              onClick={() => handleCheckout(matchedProduct.prices[0].id)}
-              disabled={isCheckingOut}
-              className="w-full"
             >
-              {isCheckingOut ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : (
+              <Button className="w-full">
                 <CreditCard className="w-4 h-4" />
-              )}
-              {isCheckingOut ? "Redirection..." : "Payer en ligne"}
-            </Button>
+                Reserver et payer
+              </Button>
+            </a>
           )}
           
           <Link href={`/contact?service=${encodeURIComponent(service.title)}`}>
             <button
-              data-testid={`button-reserve-${service.id}`}
+              data-testid={`button-contact-${service.id}`}
               className="w-full py-3 rounded-lg bg-white/5 hover:bg-primary hover:text-primary-foreground text-foreground border border-white/10 hover:border-primary transition-all duration-300 flex items-center justify-center gap-2 font-medium"
             >
               <Sparkles className="w-4 h-4" />
-              Reserver par email
+              Me contacter
             </button>
           </Link>
         </div>
