@@ -43,7 +43,7 @@ export default function Footer() {
           <div>
             <h4 className="font-serif text-lg font-semibold mb-6 text-foreground">Me contacter</h4>
             <div className="flex flex-wrap gap-3 mb-6">
-              <a href="https://www.youtube.com/@lesportesdutemps888" target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-white/5 hover:bg-primary/20 hover:text-primary transition-all" data-testid="link-youtube">
+              <a href="https://youtube.com/@lesportesdutemps-111" target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-white/5 hover:bg-primary/20 hover:text-primary transition-all" data-testid="link-youtube">
                 <Youtube className="w-5 h-5" />
               </a>
               <a href="#" className="p-2 rounded-full bg-white/5 hover:bg-primary/20 hover:text-primary transition-all" data-testid="link-instagram">
