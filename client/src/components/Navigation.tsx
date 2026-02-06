@@ -51,7 +51,7 @@ export default function Navigation() {
                 )} />
               </Link>
             ))}
-            <Link href="/contact">
+            <Link href="/booking">
               <button data-testid="button-book-session" className="px-6 py-2 rounded-full border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300 font-medium">
                 Prendre rendez-vous
               </button>

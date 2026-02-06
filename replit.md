@@ -23,7 +23,7 @@ Preferred communication style: Simple, everyday language.
 ### Frontend
 
 - **Framework**: React 18 with TypeScript
-- **Routing**: Wouter (lightweight client-side router) — pages: Home, Services, About, Contact, NotFound
+- **Routing**: Wouter (lightweight client-side router) — pages: Home, Services, Booking, About, Contact, NotFound
 - **Styling**: Tailwind CSS with a custom dark mystical theme (deep indigo background, gold/amber accents) using CSS variables and HSL color system
 - **UI Components**: shadcn/ui (new-york style) built on Radix UI primitives — extensive component library already installed
 - **Animations**: Framer Motion for page transitions and scroll-reveal effects
@@ -43,6 +43,10 @@ Preferred communication style: Simple, everyday language.
   - `GET /api/services/:id` — get single service
   - `GET /api/testimonials` — list testimonials
   - `POST /api/inquiries` — submit contact form
+  - `GET /api/availability?date=YYYY-MM-DD&serviceId=X` — get available time slots for a date/service
+  - `POST /api/bookings` — create a booking (with double-booking prevention)
+  - `POST /api/tarot/draw` — draw 3 tarot cards (limited to 3 per email)
+  - `GET /api/tarot/count/:email` — get tarot draw count for an email
 - **Storage Layer**: `IStorage` interface in `server/storage.ts` with `DatabaseStorage` implementation — abstraction allows swapping storage backends
 - **Database seeding**: The server seeds the database on startup with initial services and testimonials data
 
@@ -58,9 +62,12 @@ Preferred communication style: Simple, everyday language.
 - **Connection**: `DATABASE_URL` environment variable (required)
 - **Schema Management**: `drizzle-kit push` for schema migrations
 - **Tables**:
-  - `services` — id, title, description, price, duration, category, imageUrl
+  - `services` — id, title, description, price, duration, category, imageUrl, stripePaymentLink
   - `testimonials` — id, name, content, rating, role
   - `inquiries` — id, name, email, message, serviceInterest, createdAt
+  - `tarot_readings` — id, email, question, cards, interpretation, createdAt
+  - `availability_rules` — id, dayOfWeek, startTime, endTime, slotDurationMinutes, isActive (weekly recurring schedule)
+  - `bookings` — id, serviceId, clientName, clientEmail, bookingDate, startTime, endTime, status, createdAt
 
 ### Build & Dev
 

@@ -1,6 +1,7 @@
+import { Link } from "wouter";
 import { Service } from "@shared/schema";
 import { motion } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { CalendarDays } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const categoryLabels: Record<string, string> = {
@@ -58,19 +59,12 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
         </div>
         
         <div className="mt-6">
-          {service.stripePaymentLink && (
-            <a
-              href={service.stripePaymentLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid={`button-pay-${service.id}`}
-            >
-              <Button className="w-full">
-                <Sparkles className="w-4 h-4" />
-                Prendre rendez-vous
-              </Button>
-            </a>
-          )}
+          <Link href={`/booking?serviceId=${service.id}`}>
+            <Button className="w-full" data-testid={`button-book-${service.id}`}>
+              <CalendarDays className="w-4 h-4" />
+              Prendre rendez-vous
+            </Button>
+          </Link>
         </div>
       </div>
     </motion.div>

@@ -4,6 +4,8 @@ import {
   testimonials,
   inquiries,
   tarotReadings,
+  availabilityRules,
+  bookings,
   type Service,
   type InsertService,
   type Testimonial,
@@ -12,8 +14,12 @@ import {
   type Inquiry,
   type TarotReading,
   type InsertTarotReading,
+  type AvailabilityRule,
+  type InsertAvailabilityRule,
+  type Booking,
+  type InsertBooking,
 } from "@shared/schema";
-import { eq, sql } from "drizzle-orm";
+import { eq, and, sql } from "drizzle-orm";
 
 export interface IStorage {
   getServices(): Promise<Service[]>;
@@ -24,6 +30,10 @@ export interface IStorage {
   getTarotReadingCountByEmail(email: string): Promise<number>;
   createService(service: InsertService): Promise<Service>;
   createTestimonial(testimonial: InsertTestimonial): Promise<Testimonial>;
+  getAvailabilityRules(): Promise<AvailabilityRule[]>;
+  createAvailabilityRule(rule: InsertAvailabilityRule): Promise<AvailabilityRule>;
+  getBookingsByDate(date: string): Promise<Booking[]>;
+  createBooking(booking: InsertBooking): Promise<Booking>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -66,6 +76,24 @@ export class DatabaseStorage implements IStorage {
   async createTestimonial(insertTestimonial: InsertTestimonial): Promise<Testimonial> {
     const [testimonial] = await db.insert(testimonials).values(insertTestimonial).returning();
     return testimonial;
+  }
+
+  async getAvailabilityRules(): Promise<AvailabilityRule[]> {
+    return await db.select().from(availabilityRules).where(eq(availabilityRules.isActive, true));
+  }
+
+  async createAvailabilityRule(rule: InsertAvailabilityRule): Promise<AvailabilityRule> {
+    const [created] = await db.insert(availabilityRules).values(rule).returning();
+    return created;
+  }
+
+  async getBookingsByDate(date: string): Promise<Booking[]> {
+    return await db.select().from(bookings).where(eq(bookings.bookingDate, date));
+  }
+
+  async createBooking(booking: InsertBooking): Promise<Booking> {
+    const [created] = await db.insert(bookings).values(booking).returning();
+    return created;
   }
 }
 

@@ -8,6 +8,7 @@ import ScrollToTop from "@/components/ScrollToTop"; // We'll create this inline 
 // Pages
 import Home from "@/pages/Home";
 import Services from "@/pages/Services";
+import Booking from "@/pages/Booking";
 import About from "@/pages/About";
 import Contact from "@/pages/Contact";
 import NotFound from "@/pages/NotFound";
@@ -17,6 +18,7 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/services" component={Services} />
+      <Route path="/booking" component={Booking} />
       <Route path="/about" component={About} />
       <Route path="/contact" component={Contact} />
       <Route component={NotFound} />

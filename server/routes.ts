@@ -156,9 +156,140 @@ export async function registerRoutes(
     res.json({ count });
   });
 
+  app.get("/api/availability", async (req, res) => {
+    try {
+      const dateStr = req.query.date as string;
+      const serviceIdStr = req.query.serviceId as string;
+      if (!dateStr || !serviceIdStr) {
+        return res.status(400).json({ message: "Les parametres date et serviceId sont requis" });
+      }
+
+      const serviceId = Number(serviceIdStr);
+      const service = await storage.getService(serviceId);
+      if (!service) {
+        return res.status(404).json({ message: "Service introuvable" });
+      }
+
+      const requestedDate = new Date(dateStr + "T00:00:00");
+      const dayOfWeek = requestedDate.getDay();
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      if (requestedDate < today) {
+        return res.json({ slots: [] });
+      }
+
+      const rules = await storage.getAvailabilityRules();
+      const dayRules = rules.filter(r => r.dayOfWeek === dayOfWeek);
+
+      if (dayRules.length === 0) {
+        return res.json({ slots: [] });
+      }
+
+      const serviceDurationMinutes = parseDurationToMinutes(service.duration);
+
+      const existingBookings = await storage.getBookingsByDate(dateStr);
+
+      const slots: { startTime: string; endTime: string }[] = [];
+
+      for (const rule of dayRules) {
+        const [startH, startM] = rule.startTime.split(":").map(Number);
+        const [endH, endM] = rule.endTime.split(":").map(Number);
+        const ruleStartMinutes = startH * 60 + startM;
+        const ruleEndMinutes = endH * 60 + endM;
+
+        let cursor = ruleStartMinutes;
+        while (cursor + serviceDurationMinutes <= ruleEndMinutes) {
+          const slotStart = `${String(Math.floor(cursor / 60)).padStart(2, "0")}:${String(cursor % 60).padStart(2, "0")}`;
+          const slotEnd = `${String(Math.floor((cursor + serviceDurationMinutes) / 60)).padStart(2, "0")}:${String((cursor + serviceDurationMinutes) % 60).padStart(2, "0")}`;
+
+          const isBooked = existingBookings.some(b => {
+            const bStart = timeToMinutes(b.startTime);
+            const bEnd = timeToMinutes(b.endTime);
+            return cursor < bEnd && cursor + serviceDurationMinutes > bStart;
+          });
+
+          if (!isBooked) {
+            slots.push({ startTime: slotStart, endTime: slotEnd });
+          }
+
+          cursor += rule.slotDurationMinutes;
+        }
+      }
+
+      res.json({ slots, service: { id: service.id, title: service.title, price: service.price, duration: service.duration } });
+    } catch (err) {
+      console.error("Error fetching availability:", err);
+      res.status(500).json({ message: "Erreur serveur" });
+    }
+  });
+
+  app.post("/api/bookings", async (req, res) => {
+    try {
+      const { serviceId, clientName, clientEmail, bookingDate, startTime, endTime } = req.body;
+
+      if (!serviceId || !clientName || !clientEmail || !bookingDate || !startTime || !endTime) {
+        return res.status(400).json({ message: "Tous les champs sont requis" });
+      }
+
+      const service = await storage.getService(Number(serviceId));
+      if (!service) {
+        return res.status(404).json({ message: "Service introuvable" });
+      }
+
+      const existingBookings = await storage.getBookingsByDate(bookingDate);
+      const newStart = timeToMinutes(startTime);
+      const newEnd = timeToMinutes(endTime);
+      const conflict = existingBookings.some(b => {
+        const bStart = timeToMinutes(b.startTime);
+        const bEnd = timeToMinutes(b.endTime);
+        return newStart < bEnd && newEnd > bStart;
+      });
+
+      if (conflict) {
+        return res.status(409).json({ message: "Ce creneau n'est plus disponible. Veuillez en choisir un autre." });
+      }
+
+      const booking = await storage.createBooking({
+        serviceId: Number(serviceId),
+        clientName,
+        clientEmail,
+        bookingDate,
+        startTime,
+        endTime,
+      });
+
+      res.status(201).json({
+        booking,
+        stripePaymentLink: service.stripePaymentLink,
+      });
+    } catch (err) {
+      console.error("Error creating booking:", err);
+      res.status(500).json({ message: "Erreur serveur" });
+    }
+  });
+
   await seedDatabase();
 
   return httpServer;
+}
+
+function timeToMinutes(time: string): number {
+  const [h, m] = time.split(":").map(Number);
+  return h * 60 + m;
+}
+
+function parseDurationToMinutes(duration: string): number {
+  const hourMatch = duration.match(/(\d+)\s*h/i);
+  const minMatch = duration.match(/(\d+)\s*min/i);
+  let total = 0;
+  if (hourMatch) total += parseInt(hourMatch[1]) * 60;
+  if (minMatch) total += parseInt(minMatch[1]);
+  if (total === 0) {
+    const numOnly = duration.match(/(\d+)/);
+    total = numOnly ? parseInt(numOnly[1]) : 60;
+  }
+  return total;
 }
 
 async function seedDatabase() {
@@ -223,6 +354,25 @@ async function seedDatabase() {
       imageUrl: "https://images.unsplash.com/photo-1596701062351-8c2c14d1fdd0?auto=format&fit=crop&q=80",
       stripePaymentLink: "https://buy.stripe.com/8wM4hCe871MO9lC000",
     });
+  }
+
+  const existingRules = await storage.getAvailabilityRules();
+  if (existingRules.length === 0) {
+    const defaultSchedule = [
+      { dayOfWeek: 1, startTime: "09:00", endTime: "12:00", slotDurationMinutes: 60 },
+      { dayOfWeek: 1, startTime: "14:00", endTime: "18:00", slotDurationMinutes: 60 },
+      { dayOfWeek: 2, startTime: "09:00", endTime: "12:00", slotDurationMinutes: 60 },
+      { dayOfWeek: 2, startTime: "14:00", endTime: "18:00", slotDurationMinutes: 60 },
+      { dayOfWeek: 3, startTime: "09:00", endTime: "12:00", slotDurationMinutes: 60 },
+      { dayOfWeek: 3, startTime: "14:00", endTime: "18:00", slotDurationMinutes: 60 },
+      { dayOfWeek: 4, startTime: "09:00", endTime: "12:00", slotDurationMinutes: 60 },
+      { dayOfWeek: 4, startTime: "14:00", endTime: "18:00", slotDurationMinutes: 60 },
+      { dayOfWeek: 5, startTime: "09:00", endTime: "12:00", slotDurationMinutes: 60 },
+      { dayOfWeek: 5, startTime: "14:00", endTime: "18:00", slotDurationMinutes: 60 },
+    ];
+    for (const rule of defaultSchedule) {
+      await storage.createAvailabilityRule(rule);
+    }
   }
 
   const existingTestimonials = await storage.getTestimonials();
