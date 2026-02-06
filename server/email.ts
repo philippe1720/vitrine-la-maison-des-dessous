@@ -1,7 +1,7 @@
 // Gmail integration via Replit connector
 import { google } from 'googleapis';
 
-const NOTIFY_EMAIL = "philippeniard@gmail.com";
+const NOTIFY_EMAIL = "loulouniard17@gmail.com";
 
 let connectionSettings: any;
 
