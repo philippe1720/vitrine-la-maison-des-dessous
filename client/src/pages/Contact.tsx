@@ -44,9 +44,9 @@ export default function Contact() {
       <Navigation />
       
       <div className="pt-32 pb-12 text-center">
-        <h1 className="font-serif text-5xl md:text-6xl font-bold mb-6">Get in Touch</h1>
+        <h1 className="font-serif text-5xl md:text-6xl font-bold mb-6">Contactez-moi</h1>
         <p className="text-muted-foreground max-w-xl mx-auto">
-          Have questions or ready to book a session? Send a message and I'll get back to you within 24 hours.
+          Vous avez des questions ou vous souhaitez reserver une seance ? Envoyez-moi un message et je vous repondrai sous 24 heures.
         </p>
       </div>
       
@@ -55,7 +55,7 @@ export default function Contact() {
           {/* Contact Info */}
           <div className="space-y-8">
             <div className="bg-card/30 border border-white/5 rounded-2xl p-8 hover:border-primary/30 transition-colors">
-              <h3 className="font-serif text-2xl font-bold mb-6">Connect Directly</h3>
+              <h3 className="font-serif text-2xl font-bold mb-6">Me contacter directement</h3>
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
                   <div className="p-3 rounded-full bg-primary/10 text-primary">
@@ -71,8 +71,8 @@ export default function Contact() {
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
-                    <h5 className="font-medium text-foreground">Phone</h5>
-                    <p className="text-muted-foreground">+1 (555) 123-4567</p>
+                    <h5 className="font-medium text-foreground">Telephone</h5>
+                    <p className="text-muted-foreground">+33 6 12 34 56 78</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -80,29 +80,28 @@ export default function Contact() {
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <h5 className="font-medium text-foreground">Location</h5>
-                    <p className="text-muted-foreground">Virtual Sessions Worldwide<br/>In-person: Sedona, AZ</p>
+                    <h5 className="font-medium text-foreground">Localisation</h5>
+                    <p className="text-muted-foreground">Seances en ligne partout dans le monde<br/>En presentiel : Paris, France</p>
                   </div>
                 </div>
               </div>
             </div>
             
             <div className="h-64 rounded-2xl overflow-hidden relative">
-              {/* Abstract map or mystical image */}
               <img 
                 src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&q=80" 
-                alt="Mystical Background" 
+                alt="Fond mystique" 
                 className="w-full h-full object-cover opacity-60 hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 flex items-center justify-center bg-black/40">
-                <p className="text-white font-serif text-xl font-bold italic">"The universe is always listening."</p>
+                <p className="text-white font-serif text-xl font-bold italic">"L'univers est toujours a l'ecoute."</p>
               </div>
             </div>
           </div>
           
           {/* Form */}
           <div className="bg-card border border-white/5 rounded-2xl p-8 md:p-10 shadow-xl">
-            <h3 className="font-serif text-2xl font-bold mb-6">Send a Message</h3>
+            <h3 className="font-serif text-2xl font-bold mb-6">Envoyer un message</h3>
             
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
@@ -111,9 +110,9 @@ export default function Contact() {
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Name</FormLabel>
+                      <FormLabel>Nom</FormLabel>
                       <FormControl>
-                        <Input placeholder="Your full name" {...field} className="bg-background/50 border-white/10 focus:border-primary" />
+                        <Input placeholder="Votre nom complet" {...field} className="bg-background/50 border-white/10 focus:border-primary" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -127,7 +126,7 @@ export default function Contact() {
                     <FormItem>
                       <FormLabel>Email</FormLabel>
                       <FormControl>
-                        <Input type="email" placeholder="your@email.com" {...field} className="bg-background/50 border-white/10 focus:border-primary" />
+                        <Input type="email" placeholder="votre@email.com" {...field} className="bg-background/50 border-white/10 focus:border-primary" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -139,18 +138,18 @@ export default function Contact() {
                   name="serviceInterest"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Interested Service (Optional)</FormLabel>
+                      <FormLabel>Service souhaite (Optionnel)</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value || undefined}>
                         <FormControl>
                           <SelectTrigger className="bg-background/50 border-white/10 focus:border-primary">
-                            <SelectValue placeholder="Select a service..." />
+                            <SelectValue placeholder="Choisir un service..." />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <SelectItem value="numerology">Numerology Chart</SelectItem>
-                          <SelectItem value="tarot">Tarot Reading</SelectItem>
-                          <SelectItem value="coaching">Spiritual Coaching</SelectItem>
-                          <SelectItem value="other">Other / General Inquiry</SelectItem>
+                          <SelectItem value="numerology">Theme Numerologique</SelectItem>
+                          <SelectItem value="tarot">Tirage de Tarot</SelectItem>
+                          <SelectItem value="coaching">Coaching Spirituel</SelectItem>
+                          <SelectItem value="other">Autre / Demande generale</SelectItem>
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -166,7 +165,7 @@ export default function Contact() {
                       <FormLabel>Message</FormLabel>
                       <FormControl>
                         <Textarea 
-                          placeholder="How can I help you on your journey?" 
+                          placeholder="Comment puis-je vous accompagner dans votre parcours ?" 
                           className="min-h-[120px] bg-background/50 border-white/10 focus:border-primary"
                           {...field} 
                         />
@@ -184,12 +183,12 @@ export default function Contact() {
                   {isPending ? (
                     <>
                       <Loader2 className="w-5 h-5 animate-spin" />
-                      Sending...
+                      Envoi en cours...
                     </>
                   ) : (
                     <>
                       <Send className="w-5 h-5" />
-                      Send Message
+                      Envoyer le message
                     </>
                   )}
                 </button>

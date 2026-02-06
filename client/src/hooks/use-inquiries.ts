@@ -1,5 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
-import { api, type InsertInquiry } from "@shared/routes";
+import { api } from "@shared/routes";
+import { type InsertInquiry } from "@shared/schema";
 import { useToast } from "@/hooks/use-toast";
 
 export function useCreateInquiry() {
@@ -18,20 +19,20 @@ export function useCreateInquiry() {
           const error = api.inquiries.create.responses[400].parse(await res.json());
           throw new Error(error.message);
         }
-        throw new Error("Failed to submit inquiry");
+        throw new Error("Erreur lors de l'envoi de la demande");
       }
       
       return api.inquiries.create.responses[201].parse(await res.json());
     },
     onSuccess: () => {
       toast({
-        title: "Message Sent",
-        description: "Thank you for your inquiry. I will be in touch shortly.",
+        title: "Message envoye",
+        description: "Merci pour votre demande. Je vous recontacterai tres prochainement.",
       });
     },
     onError: (error) => {
       toast({
-        title: "Error",
+        title: "Erreur",
         description: error.message,
         variant: "destructive",
       });

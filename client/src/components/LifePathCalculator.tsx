@@ -9,13 +9,10 @@ export default function LifePathCalculator() {
   const calculateLifePath = () => {
     if (!date) return;
     
-    // Remove dashes and split into digits
     const digits = date.replace(/-/g, "").split("").map(Number);
     
-    // Sum all digits
     let sum = digits.reduce((a, b) => a + b, 0);
     
-    // Reduce to single digit (unless 11, 22, 33 - master numbers)
     while (sum > 9 && sum !== 11 && sum !== 22 && sum !== 33) {
       const sumDigits = String(sum).split("").map(Number);
       sum = sumDigits.reduce((a, b) => a + b, 0);
@@ -32,17 +29,17 @@ export default function LifePathCalculator() {
       <div className="text-center mb-6">
         <h3 className="font-serif text-2xl font-bold mb-2 flex items-center justify-center gap-2">
           <Calculator className="w-5 h-5 text-primary" />
-          Life Path Calculator
+          Calculateur de Chemin de Vie
         </h3>
         <p className="text-sm text-muted-foreground">
-          Discover your numerological essence based on your birth date.
+          Decouvrez votre essence numerologique a partir de votre date de naissance.
         </p>
       </div>
       
       <div className="space-y-4">
         <div>
           <label className="block text-xs uppercase tracking-wider text-muted-foreground mb-2">
-            Date of Birth
+            Date de naissance
           </label>
           <input
             type="date"
@@ -58,7 +55,7 @@ export default function LifePathCalculator() {
           className="w-full bg-primary text-primary-foreground font-semibold py-3 rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
         >
           <Sparkles className="w-4 h-4" />
-          Reveal My Number
+          Reveler mon nombre
         </button>
       </div>
       
@@ -68,14 +65,14 @@ export default function LifePathCalculator() {
           animate={{ opacity: 1, height: "auto" }}
           className="mt-6 pt-6 border-t border-white/10 text-center"
         >
-          <span className="text-sm text-muted-foreground uppercase tracking-widest">Your Life Path Number</span>
+          <span className="text-sm text-muted-foreground uppercase tracking-widest">Votre Chemin de Vie</span>
           <div className="text-6xl font-serif font-bold text-primary mt-2 mb-2 glow-text">
             {result}
           </div>
           <p className="text-sm text-muted-foreground">
             {result === 11 || result === 22 || result === 33 
-              ? "A Master Number! You possess great potential for spiritual growth."
-              : "This number reveals your journey, talents, and challenges in this lifetime."}
+              ? "Un Nombre Maitre ! Vous possedez un grand potentiel de croissance spirituelle."
+              : "Ce nombre revele votre parcours, vos talents et vos defis dans cette vie."}
           </p>
         </motion.div>
       )}

@@ -9,9 +9,9 @@ export default function Navigation() {
   const [location] = useLocation();
 
   const links = [
-    { href: "/", label: "Home" },
+    { href: "/", label: "Accueil" },
     { href: "/services", label: "Services" },
-    { href: "/about", label: "About" },
+    { href: "/about", label: "A propos" },
     { href: "/contact", label: "Contact" },
   ];
 
@@ -50,7 +50,7 @@ export default function Navigation() {
             ))}
             <Link href="/contact">
               <button className="px-6 py-2 rounded-full border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300 font-medium">
-                Book a Reading
+                Prendre rendez-vous
               </button>
             </Link>
           </div>

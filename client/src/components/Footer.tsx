@@ -14,32 +14,32 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-muted-foreground text-sm leading-relaxed">
-              Guiding you through the stars and numbers to discover your true potential and life's purpose.
+              Vous guider au travers des astres et des nombres pour vous aider a decouvrir votre veritable potentiel et votre mission de vie.
             </p>
           </div>
 
           <div>
             <h4 className="font-serif text-lg font-semibold mb-6 text-foreground">Services</h4>
             <ul className="space-y-3 text-sm text-muted-foreground">
-              <li><Link href="/services" className="hover:text-primary transition-colors">Numerology Charts</Link></li>
-              <li><Link href="/services" className="hover:text-primary transition-colors">Tarot Readings</Link></li>
-              <li><Link href="/services" className="hover:text-primary transition-colors">Spiritual Coaching</Link></li>
-              <li><Link href="/services" className="hover:text-primary transition-colors">Couple Compatibility</Link></li>
+              <li><Link href="/services" className="hover:text-primary transition-colors">Themes Numerologiques</Link></li>
+              <li><Link href="/services" className="hover:text-primary transition-colors">Tirages de Tarot</Link></li>
+              <li><Link href="/services" className="hover:text-primary transition-colors">Coaching Spirituel</Link></li>
+              <li><Link href="/services" className="hover:text-primary transition-colors">Compatibilite de Couple</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-serif text-lg font-semibold mb-6 text-foreground">Company</h4>
+            <h4 className="font-serif text-lg font-semibold mb-6 text-foreground">Informations</h4>
             <ul className="space-y-3 text-sm text-muted-foreground">
-              <li><Link href="/about" className="hover:text-primary transition-colors">About Me</Link></li>
+              <li><Link href="/about" className="hover:text-primary transition-colors">A propos</Link></li>
               <li><Link href="/contact" className="hover:text-primary transition-colors">Contact</Link></li>
-              <li><Link href="/privacy" className="hover:text-primary transition-colors">Privacy Policy</Link></li>
-              <li><Link href="/terms" className="hover:text-primary transition-colors">Terms of Service</Link></li>
+              <li><Link href="/privacy" className="hover:text-primary transition-colors">Politique de confidentialite</Link></li>
+              <li><Link href="/terms" className="hover:text-primary transition-colors">Conditions generales</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-serif text-lg font-semibold mb-6 text-foreground">Connect</h4>
+            <h4 className="font-serif text-lg font-semibold mb-6 text-foreground">Suivez-nous</h4>
             <div className="flex space-x-4 mb-6">
               <a href="#" className="p-2 rounded-full bg-white/5 hover:bg-primary/20 hover:text-primary transition-all">
                 <Instagram className="w-5 h-5" />
@@ -55,7 +55,7 @@ export default function Footer() {
         </div>
         
         <div className="border-t border-white/5 pt-8 text-center text-xs text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} AuraMystic. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} AuraMystic. Tous droits reserves.</p>
         </div>
       </div>
     </footer>

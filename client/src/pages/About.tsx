@@ -9,7 +9,7 @@ export default function About() {
       <Navigation />
       
       <div className="pt-32 pb-16 px-4 text-center">
-        <h1 className="font-serif text-5xl md:text-6xl font-bold mb-6">The Mystic Behind the Veil</h1>
+        <h1 className="font-serif text-5xl md:text-6xl font-bold mb-6">La Mystique derriere le Voile</h1>
         <div className="w-24 h-1 bg-primary mx-auto" />
       </div>
       
@@ -23,10 +23,9 @@ export default function About() {
             className="relative"
           >
             <div className="aspect-[3/4] rounded-2xl overflow-hidden relative border border-white/10 shadow-2xl">
-              {/* Unsplash portrait of a spiritual woman */}
               <img 
                 src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&q=80" 
-                alt="Profile Portrait" 
+                alt="Portrait" 
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
@@ -37,10 +36,9 @@ export default function About() {
                   <Star className="fill-primary w-4 h-4" />
                 </div>
                 <h3 className="font-serif text-2xl font-bold text-white">Elena Starweaver</h3>
-                <p className="text-primary/90 text-sm tracking-wider uppercase">Master Numerologist & Intuitive Coach</p>
+                <p className="text-primary/90 text-sm tracking-wider uppercase">Numerologue & Coach Intuitive</p>
               </div>
             </div>
-            {/* Decorative elements */}
             <div className="absolute -top-6 -left-6 w-24 h-24 border-t-2 border-l-2 border-primary/30 rounded-tl-3xl" />
             <div className="absolute -bottom-6 -right-6 w-24 h-24 border-b-2 border-r-2 border-primary/30 rounded-br-3xl" />
           </motion.div>
@@ -51,27 +49,27 @@ export default function About() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="space-y-6 text-lg text-muted-foreground leading-relaxed"
           >
-            <h2 className="font-serif text-3xl text-foreground font-semibold">My Journey to the Stars</h2>
+            <h2 className="font-serif text-3xl text-foreground font-semibold">Mon Parcours vers les Etoiles</h2>
             <p>
-              For over 15 years, I have walked the path of the mystic, bridging the gap between ancient wisdom and modern life. My journey began when I discovered my grandmother's tarot deck in an old velvet chest—the moment I touched the cards, I felt an electric current of recognition.
+              Depuis plus de 15 ans, j'emprunte le chemin du mystique, creant un pont entre la sagesse ancestrale et la vie moderne. Mon voyage a commence lorsque j'ai decouvert le jeu de tarot de ma grand-mere dans un vieux coffret de velours — au moment ou j'ai touche les cartes, j'ai ressenti un courant electrique de reconnaissance.
             </p>
             <p>
-              I believe that <span className="text-primary font-medium">we are not random accidents</span>, but intentional souls with a unique blueprint. Through the precise mathematics of Numerology and the archetypal language of Tarot, I help you read that blueprint.
+              Je crois que <span className="text-primary font-medium">nous ne sommes pas des accidents du hasard</span>, mais des ames intentionnelles avec un plan unique. A travers les mathematiques precises de la Numerologie et le langage archetypique du Tarot, je vous aide a lire ce plan.
             </p>
             <p>
-              My approach is compassionate but direct. I don't just predict the future; I empower you to create it. By understanding the cosmic currents influencing your life, you can stop swimming upstream and start flowing with your destiny.
+              Mon approche est bienveillante mais directe. Je ne predis pas simplement l'avenir ; je vous donne les moyens de le creer. En comprenant les courants cosmiques qui influencent votre vie, vous pouvez cesser de nager a contre-courant et commencer a suivre le flux de votre destinee.
             </p>
             
             <div className="pt-6 grid grid-cols-2 gap-6">
               <div className="bg-white/5 p-6 rounded-xl border border-white/5 hover:border-primary/30 transition-colors">
                 <Heart className="w-8 h-8 text-primary mb-3" />
-                <h4 className="font-serif font-bold text-foreground mb-1">Compassionate</h4>
-                <p className="text-sm">Guidance delivered with empathy and understanding.</p>
+                <h4 className="font-serif font-bold text-foreground mb-1">Bienveillante</h4>
+                <p className="text-sm">Une guidance delivree avec empathie et comprehension.</p>
               </div>
               <div className="bg-white/5 p-6 rounded-xl border border-white/5 hover:border-primary/30 transition-colors">
                 <Moon className="w-8 h-8 text-primary mb-3" />
                 <h4 className="font-serif font-bold text-foreground mb-1">Intuitive</h4>
-                <p className="text-sm">Deep insights that go beyond the surface level.</p>
+                <p className="text-sm">Des eclairages profonds qui vont au-dela de la surface.</p>
               </div>
             </div>
           </motion.div>
@@ -82,9 +80,9 @@ export default function About() {
           <Quote className="absolute top-10 left-10 text-primary/10 w-24 h-24" />
           
           <div className="relative z-10 max-w-3xl mx-auto">
-            <h2 className="font-serif text-3xl md:text-4xl font-bold mb-8">My Philosophy</h2>
+            <h2 className="font-serif text-3xl md:text-4xl font-bold mb-8">Ma Philosophie</h2>
             <p className="text-xl md:text-2xl font-serif italic text-muted-foreground leading-relaxed">
-              "The stars may impel, but they do not compel. Awareness is the key that turns fate into destiny."
+              "Les etoiles peuvent nous impulser, mais elles ne nous contraignent pas. La conscience est la cle qui transforme le destin en destinee."
             </p>
           </div>
         </div>
