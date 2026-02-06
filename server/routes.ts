@@ -1,8 +1,71 @@
 import type { Express } from "express";
 import type { Server } from "http";
 import { storage } from "./storage";
-import { api } from "@shared/routes";
+import { api, tarotInputSchema } from "@shared/routes";
 import { z } from "zod";
+
+const TAROT_CARDS = [
+  { name: "Le Bateleur", image: "magician", upright: "Nouveau depart, initiative, creativite et potentiel. Vous avez toutes les ressources en main.", reversed: "Manque de confiance, hesitation, potentiel non exploite. Il est temps d'oser." },
+  { name: "La Papesse", image: "high_priestess", upright: "Intuition, sagesse interieure et patience. Ecoutez votre voix profonde.", reversed: "Secrets caches, deconnexion de soi. Prenez le temps de vous retrouver." },
+  { name: "L'Imperatrice", image: "empress", upright: "Abondance, fertilite emotionnelle et epanouissement dans les liens. L'amour est present.", reversed: "Dependance affective, etouffement dans la relation. Retrouvez votre autonomie." },
+  { name: "L'Empereur", image: "emperor", upright: "Stabilite, autorite bienveillante et structure. Vos bases relationnelles sont solides.", reversed: "Rigidite, controle excessif. Apprenez a lacher prise dans vos relations." },
+  { name: "Le Pape", image: "hierophant", upright: "Guidance, transmission et valeurs partagees. Un mentor ou un guide peut vous eclairer.", reversed: "Remise en question des conventions. Trouvez votre propre chemin." },
+  { name: "L'Amoureux", image: "lovers", upright: "Choix du coeur, union et harmonie. Une decision importante en matiere de relation se presente.", reversed: "Conflit interieur, indecision amoureuse. Clarifiez vos desirs profonds." },
+  { name: "Le Chariot", image: "chariot", upright: "Determination, avancee et victoire sur les obstacles relationnels. Foncez avec confiance.", reversed: "Dispersion, manque de direction. Recentrez vos energies sur l'essentiel." },
+  { name: "La Justice", image: "justice", upright: "Equilibre, equite et verite dans vos relations. La clarte s'installe.", reversed: "Desequilibre, injustice ressentie. Retrouvez l'harmonie par le dialogue." },
+  { name: "L'Hermite", image: "hermit", upright: "Introspection, solitude choisie et sagesse. Prenez du recul pour mieux avancer.", reversed: "Isolement subi, repli sur soi. Reconnectez-vous a vos proches." },
+  { name: "La Roue de Fortune", image: "wheel", upright: "Changement positif, cycle nouveau et opportunite. La chance tourne en votre faveur.", reversed: "Resistance au changement, stagnation. Acceptez les transformations necessaires." },
+  { name: "La Force", image: "strength", upright: "Courage interieur, maitrise de soi et douceur. Votre force reside dans la bienveillance.", reversed: "Doute de soi, faiblesse passagere. Reconnectez-vous a votre puissance interieure." },
+  { name: "Le Pendu", image: "hanged_man", upright: "Lacher-prise, nouveau regard et sacrifice constructif. Changez de perspective.", reversed: "Blocage, sacrifice inutile. Arretez de vous oublier pour les autres." },
+  { name: "L'Arcane Sans Nom", image: "death", upright: "Transformation profonde, fin d'un cycle et renaissance. Un renouveau s'annonce.", reversed: "Resistance a la transformation. Ce qui doit finir doit finir pour renaître." },
+  { name: "Temperance", image: "temperance", upright: "Equilibre, patience et harmonie. La moderation apporte la paix dans vos relations.", reversed: "Exces, impatience, desequilibre. Retrouvez la mesure et la serenite." },
+  { name: "Le Diable", image: "devil", upright: "Passions, attachements et tentations. Prenez conscience de ce qui vous enchaine.", reversed: "Liberation, prise de conscience. Vous vous liberez de schemas toxiques." },
+  { name: "La Maison Dieu", image: "tower", upright: "Bouleversement, revelation et reconstruction. Ce choc est necessaire pour avancer.", reversed: "Peur du changement, crise evitee de justesse. Anticipez les transformations." },
+  { name: "L'Etoile", image: "star", upright: "Espoir, inspiration et serenite. Un avenir lumineux se dessine pour vos relations.", reversed: "Decouragement passager, perte de foi. Gardez confiance, la lumiere revient." },
+  { name: "La Lune", image: "moon", upright: "Emotions profondes, intuition et monde interieur. Explorez vos sentiments caches.", reversed: "Confusion, illusions et peurs. Distinguez le vrai du faux dans vos relations." },
+  { name: "Le Soleil", image: "sun", upright: "Joie, reussite et bonheur partage. Vos relations s'illuminent et s'epanouissent.", reversed: "Joie masquee, optimisme excessif. Restez ancre(e) dans la realite." },
+  { name: "Le Jugement", image: "judgement", upright: "Renouveau, appel interieur et pardon. Un nouveau chapitre relationnel s'ouvre.", reversed: "Difficulte a pardonner, regrets. Liberez-vous du poids du passe." },
+  { name: "Le Monde", image: "world", upright: "Accomplissement, plenitude et aboutissement. Vos efforts relationnels portent leurs fruits.", reversed: "Inachevement, objectif non atteint. Perseverez, vous y etes presque." },
+  { name: "Le Mat", image: "fool", upright: "Liberte, aventure et nouveau depart sans attache. Lancez-vous avec confiance.", reversed: "Imprudence, manque de reflexion. Mesurez les consequences avant d'agir." },
+];
+
+function drawThreeCards() {
+  const shuffled = [...TAROT_CARDS].sort(() => Math.random() - 0.5);
+  const selected = shuffled.slice(0, 3);
+  return selected.map(card => {
+    const reversed = Math.random() < 0.3;
+    return {
+      name: card.name + (reversed ? " (Inversee)" : ""),
+      image: card.image,
+      meaning: reversed ? card.reversed : card.upright,
+      reversed,
+    };
+  });
+}
+
+function generateInterpretation(question: string, cards: { name: string; meaning: string; reversed: boolean }[]) {
+  const positions = ["Le Passe / La Situation", "Le Present / Le Defi", "L'Avenir / Le Conseil"];
+  let interpretation = `Votre question : "${question}"\n\n`;
+  
+  cards.forEach((card, i) => {
+    interpretation += `${positions[i]} — ${card.name}\n${card.meaning}\n\n`;
+  });
+  
+  interpretation += "Synthese : ";
+  
+  const reversedCount = cards.filter(c => c.reversed).length;
+  if (reversedCount === 0) {
+    interpretation += "Les trois cartes sont a l'endroit, ce qui indique une energie globalement positive et fluide. Votre situation evolue dans le bon sens. Continuez sur cette lancee et restez a l'ecoute de votre intuition pour nourrir vos relations.";
+  } else if (reversedCount === 1) {
+    interpretation += "Une carte inversee signale un point d'attention dans votre parcours. Prenez le temps d'explorer ce blocage specifique — il contient une cle importante pour l'evolution de vos relations. Le reste du tirage est encourageant.";
+  } else if (reversedCount === 2) {
+    interpretation += "Deux cartes inversees suggerent des tensions ou des resistances a travailler. C'est une invitation a l'introspection et au dialogue. Des ajustements dans votre maniere d'interagir avec vos proches sont necessaires pour retrouver l'harmonie.";
+  } else {
+    interpretation += "Les trois cartes inversees revelent une periode de profonde remise en question. C'est un moment charniere qui demande du courage et de l'honnetete envers vous-meme. Un accompagnement personnalise pourrait vous aider a traverser cette phase de transformation.";
+  }
+  
+  return interpretation;
+}
 
 export async function registerRoutes(
   httpServer: Server,
@@ -44,6 +107,53 @@ export async function registerRoutes(
       }
       throw err;
     }
+  });
+
+  // Tarot
+  app.post(api.tarot.draw.path, async (req, res) => {
+    try {
+      const input = tarotInputSchema.parse(req.body);
+      const count = await storage.getTarotReadingCountByEmail(input.email);
+      
+      if (count >= 3) {
+        return res.status(429).json({
+          message: "Vous avez atteint la limite de 3 tirages gratuits. Reservez une consultation privee pour aller plus loin.",
+        });
+      }
+      
+      const cards = drawThreeCards();
+      const interpretation = generateInterpretation(input.question, cards);
+      
+      await storage.createTarotReading({
+        email: input.email,
+        question: input.question,
+        cards: cards.map(c => c.name),
+        interpretation,
+      });
+      
+      const newCount = count + 1;
+      
+      res.json({
+        cards,
+        interpretation,
+        readingCount: newCount,
+        showConsultationLink: newCount >= 3,
+      });
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({
+          message: err.errors[0].message,
+          field: err.errors[0].path.join('.'),
+        });
+      }
+      throw err;
+    }
+  });
+
+  app.get("/api/tarot/count/:email", async (req, res) => {
+    const email = decodeURIComponent(req.params.email);
+    const count = await storage.getTarotReadingCountByEmail(email);
+    res.json({ count });
   });
 
   await seedDatabase();

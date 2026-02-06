@@ -3,21 +3,25 @@ import {
   services,
   testimonials,
   inquiries,
+  tarotReadings,
   type Service,
   type InsertService,
   type Testimonial,
   type InsertTestimonial,
   type InsertInquiry,
   type Inquiry,
+  type TarotReading,
+  type InsertTarotReading,
 } from "@shared/schema";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 
 export interface IStorage {
   getServices(): Promise<Service[]>;
   getService(id: number): Promise<Service | undefined>;
   getTestimonials(): Promise<Testimonial[]>;
   createInquiry(inquiry: InsertInquiry): Promise<Inquiry>;
-  // Seed helpers
+  createTarotReading(reading: InsertTarotReading): Promise<TarotReading>;
+  getTarotReadingCountByEmail(email: string): Promise<number>;
   createService(service: InsertService): Promise<Service>;
   createTestimonial(testimonial: InsertTestimonial): Promise<Testimonial>;
 }
@@ -39,6 +43,19 @@ export class DatabaseStorage implements IStorage {
   async createInquiry(insertInquiry: InsertInquiry): Promise<Inquiry> {
     const [inquiry] = await db.insert(inquiries).values(insertInquiry).returning();
     return inquiry;
+  }
+
+  async createTarotReading(insertReading: InsertTarotReading): Promise<TarotReading> {
+    const [reading] = await db.insert(tarotReadings).values(insertReading).returning();
+    return reading;
+  }
+
+  async getTarotReadingCountByEmail(email: string): Promise<number> {
+    const result = await db
+      .select({ count: sql<number>`count(*)::int` })
+      .from(tarotReadings)
+      .where(eq(tarotReadings.email, email));
+    return result[0]?.count ?? 0;
   }
 
   async createService(insertService: InsertService): Promise<Service> {

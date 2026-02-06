@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import ServiceCard from "@/components/ServiceCard";
 import TestimonialCard from "@/components/TestimonialCard";
 import LifePathCalculator from "@/components/LifePathCalculator";
+import TarotDrawing from "@/components/TarotDrawing";
 import { useServices } from "@/hooks/use-services";
 import { useTestimonials } from "@/hooks/use-testimonials";
 
@@ -160,6 +161,14 @@ export default function Home() {
         </div>
       </section>
       
+      {/* Tarot Drawing Section */}
+      <section className="py-24 relative overflow-hidden" id="tarot">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-purple-600/10 rounded-[100%] blur-3xl -z-10" />
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <TarotDrawing />
+        </div>
+      </section>
+
       {/* Testimonials */}
       {testimonials && testimonials.length > 0 && (
         <section className="py-24">
