@@ -45,7 +45,7 @@ async function initStripe() {
   }
 }
 
-await initStripe();
+initStripe().catch(err => console.error('Stripe init error:', err));
 
 // Stripe webhook route BEFORE express.json() - needs raw Buffer
 app.post(
