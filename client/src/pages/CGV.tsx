@@ -2,27 +2,14 @@ import { useEffect } from "react";
 import { motion } from "framer-motion";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import { updateSEO } from "@/lib/seo";
 
 export default function CGV() {
   useEffect(() => {
-    document.title = "Conditions Generales de Vente | Les Portes du Temps 888";
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute("content", "Conditions Generales de Vente de Les Portes du Temps 888 — Philippe Niard, coaching conjugal et familial par la numerologie humaniste.");
-    } else {
-      const meta = document.createElement("meta");
-      meta.name = "description";
-      meta.content = "Conditions Generales de Vente de Les Portes du Temps 888 — Philippe Niard, coaching conjugal et familial par la numerologie humaniste.";
-      document.head.appendChild(meta);
-    }
-    const ogTitle = document.querySelector('meta[property="og:title"]') || document.createElement("meta");
-    ogTitle.setAttribute("property", "og:title");
-    ogTitle.setAttribute("content", "CGV | Les Portes du Temps 888");
-    if (!ogTitle.parentNode) document.head.appendChild(ogTitle);
-    const ogDesc = document.querySelector('meta[property="og:description"]') || document.createElement("meta");
-    ogDesc.setAttribute("property", "og:description");
-    ogDesc.setAttribute("content", "Conditions Generales de Vente — coaching conjugal, familial, numerologie humaniste et cartomancie.");
-    if (!ogDesc.parentNode) document.head.appendChild(ogDesc);
+    updateSEO(
+      "Conditions Générales de Vente — Numérologie, Cartomancie & Coaching | Les Portes du Temps 888",
+      "Consultez les conditions générales de vente de Les Portes du Temps 888. Informations sur le coaching couple et familial, la numérologie, la cartomancie, les tarifs, la politique d'annulation et la stabilité de vos droits."
+    );
   }, []);
 
   return (

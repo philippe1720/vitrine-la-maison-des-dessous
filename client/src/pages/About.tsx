@@ -1,10 +1,19 @@
+import { useEffect } from "react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { motion } from "framer-motion";
 import { Quote, Heart, Brain, Users, BookOpen } from "lucide-react";
 import philippePhoto from "@assets/image_1770387174719.png";
+import { updateSEO } from "@/lib/seo";
 
 export default function About() {
+  useEffect(() => {
+    updateSEO(
+      "Philippe Niard — Coach en Numérologie Humaniste, Cartomancie & Stabilité Couple et Familial",
+      "Découvrez le parcours de Philippe Niard, coach spécialisé en numérologie humaniste et cartomancie. Accompagnement vers la stabilité du couple et de la famille grâce à un coaching bienveillant et personnalisé."
+    );
+  }, []);
+
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Navigation />

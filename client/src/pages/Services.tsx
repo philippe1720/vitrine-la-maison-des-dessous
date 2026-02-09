@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import ServiceCard from "@/components/ServiceCard";
 import { useServices } from "@/hooks/use-services";
 import { Sparkles, Loader2 } from "lucide-react";
+import { updateSEO } from "@/lib/seo";
 
 const categoryLabels: Record<string, string> = {
   all: "Tous",
@@ -14,6 +15,13 @@ const categoryLabels: Record<string, string> = {
 };
 
 export default function Services() {
+  useEffect(() => {
+    updateSEO(
+      "Prestations — Numérologie, Cartomancie & Coaching Couple et Familial | Les Portes du Temps 888",
+      "Explorez nos prestations : numérologie humaniste, cartomancie et coaching relationnel pour la stabilité du couple et de la vie familiale. Tarifs et détails de chaque consultation avec Philippe Niard."
+    );
+  }, []);
+
   const { data: services, isLoading } = useServices();
   const [filter, setFilter] = useState<string>("all");
   

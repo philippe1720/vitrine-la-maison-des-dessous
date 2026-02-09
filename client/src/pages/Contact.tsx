@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useLocation } from "wouter";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -11,8 +12,16 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import { updateSEO } from "@/lib/seo";
 
 export default function Contact() {
+  useEffect(() => {
+    updateSEO(
+      "Contact — Numérologie, Cartomancie & Coaching Couple et Familial | Les Portes du Temps 888",
+      "Contactez Philippe Niard pour une consultation en numérologie, cartomancie ou coaching relationnel. Retrouvez stabilité et sérénité dans votre couple et votre vie familiale. Réponse rapide garantie."
+    );
+  }, []);
+
   const [location] = useLocation();
   const searchParams = new URLSearchParams(window.location.search);
   const preselectedService = searchParams.get("service") || "";

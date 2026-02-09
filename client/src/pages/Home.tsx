@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowRight, Sparkles, Heart, Users, Brain } from "lucide-react";
@@ -9,8 +10,15 @@ import LifePathCalculator from "@/components/LifePathCalculator";
 import TarotDrawing from "@/components/TarotDrawing";
 import { useServices } from "@/hooks/use-services";
 import { useTestimonials } from "@/hooks/use-testimonials";
+import { updateSEO } from "@/lib/seo";
 
 export default function Home() {
+  useEffect(() => {
+    updateSEO(
+      "Les Portes du Temps 888 — Numérologie, Cartomancie & Coaching Couple et Familial | Philippe Niard",
+      "Découvrez la numérologie humaniste et la cartomancie avec Philippe Niard. Coaching personnalisé pour retrouver stabilité et harmonie dans votre couple et votre vie familiale. Consultations en ligne."
+    );
+  }, []);
   const { data: services, isLoading: isLoadingServices } = useServices();
   const { data: testimonials } = useTestimonials();
   

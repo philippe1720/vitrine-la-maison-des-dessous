@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useSearch } from "wouter";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Calendar } from "@/components/ui/calendar";
@@ -14,10 +14,17 @@ import { format, addDays, startOfDay } from "date-fns";
 import { CalendarDays, Clock, User, Loader2, CheckCircle, ArrowRight } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import { useServices } from "@/hooks/use-services";
+import { updateSEO } from "@/lib/seo";
 
 type TimeSlot = { startTime: string; endTime: string };
 
 export default function Booking() {
+  useEffect(() => {
+    updateSEO(
+      "Réservation — Coaching, Numérologie & Cartomancie pour Couple et Famille | Les Portes du Temps 888",
+      "Réservez votre séance de coaching, numérologie ou cartomancie avec Philippe Niard. Choisissez votre créneau pour un accompagnement vers la stabilité de votre couple et de votre vie familiale."
+    );
+  }, []);
   const searchString = useSearch();
   const params = new URLSearchParams(searchString);
   const serviceIdParam = params.get("serviceId");
