@@ -389,15 +389,15 @@ async function seedDatabase() {
   const existingRules = await storage.getAvailabilityRules();
   if (existingRules.length === 0) {
     const defaultSchedule = [
-      { dayOfWeek: 1, startTime: "09:00", endTime: "12:00", slotDurationMinutes: 60 },
+      { dayOfWeek: 1, startTime: "10:00", endTime: "12:00", slotDurationMinutes: 60 },
       { dayOfWeek: 1, startTime: "14:00", endTime: "18:00", slotDurationMinutes: 60 },
-      { dayOfWeek: 2, startTime: "09:00", endTime: "12:00", slotDurationMinutes: 60 },
+      { dayOfWeek: 2, startTime: "10:00", endTime: "12:00", slotDurationMinutes: 60 },
       { dayOfWeek: 2, startTime: "14:00", endTime: "18:00", slotDurationMinutes: 60 },
-      { dayOfWeek: 3, startTime: "09:00", endTime: "12:00", slotDurationMinutes: 60 },
+      { dayOfWeek: 3, startTime: "10:00", endTime: "12:00", slotDurationMinutes: 60 },
       { dayOfWeek: 3, startTime: "14:00", endTime: "18:00", slotDurationMinutes: 60 },
-      { dayOfWeek: 4, startTime: "09:00", endTime: "12:00", slotDurationMinutes: 60 },
+      { dayOfWeek: 4, startTime: "10:00", endTime: "12:00", slotDurationMinutes: 60 },
       { dayOfWeek: 4, startTime: "14:00", endTime: "18:00", slotDurationMinutes: 60 },
-      { dayOfWeek: 5, startTime: "09:00", endTime: "12:00", slotDurationMinutes: 60 },
+      { dayOfWeek: 5, startTime: "10:00", endTime: "12:00", slotDurationMinutes: 60 },
       { dayOfWeek: 5, startTime: "14:00", endTime: "18:00", slotDurationMinutes: 60 },
     ];
     for (const rule of defaultSchedule) {
