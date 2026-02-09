@@ -17,7 +17,7 @@ export default function Footer() {
               </div>
             </Link>
             <p className="text-muted-foreground text-sm leading-relaxed">
-              Coaching en relations conjugales et familiales par la numerologie humaniste. Comprendre vos dynamiques relationnelles grace a la puissance des nombres.
+              Coaching en relations conjugales et familiales par la numérologie humaniste. Comprendre vos dynamiques relationnelles grâce à la puissance des nombres.
             </p>
           </div>
 
@@ -26,7 +26,7 @@ export default function Footer() {
             <ul className="space-y-3 text-sm text-muted-foreground">
               <li><Link href="/services" className="hover:text-primary transition-colors">Coaching Conjugal</Link></li>
               <li><Link href="/services" className="hover:text-primary transition-colors">Coaching Familial</Link></li>
-              <li><Link href="/services" className="hover:text-primary transition-colors">Theme Numerologique</Link></li>
+              <li><Link href="/services" className="hover:text-primary transition-colors">Thème Numérologique</Link></li>
               <li><Link href="/services" className="hover:text-primary transition-colors">Tirage de Tarot</Link></li>
             </ul>
           </div>
@@ -34,10 +34,10 @@ export default function Footer() {
           <div>
             <h4 className="font-serif text-lg font-semibold mb-6 text-foreground">Informations</h4>
             <ul className="space-y-3 text-sm text-muted-foreground">
-              <li><Link href="/about" className="hover:text-primary transition-colors">A propos de Philippe</Link></li>
+              <li><Link href="/about" className="hover:text-primary transition-colors">À propos de Philippe</Link></li>
               <li><Link href="/contact" className="hover:text-primary transition-colors">Contact</Link></li>
               <li><Link href="/services" className="hover:text-primary transition-colors">Tarifs</Link></li>
-              <li><Link href="/cgv" className="hover:text-primary transition-colors" data-testid="link-cgv">Conditions Generales de Vente</Link></li>
+              <li><Link href="/cgv" className="hover:text-primary transition-colors" data-testid="link-cgv">Conditions Générales de Vente</Link></li>
             </ul>
           </div>
 
@@ -61,7 +61,7 @@ export default function Footer() {
         </div>
         
         <div className="border-t border-white/5 pt-8 text-center text-xs text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} Les Portes du Temps 888 - Philippe Niard. Tous droits reserves.</p>
+          <p>&copy; {new Date().getFullYear()} Les Portes du Temps 888 - Philippe Niard. Tous droits réservés.</p>
         </div>
       </div>
     </footer>

@@ -3,30 +3,30 @@ import { motion } from "framer-motion";
 import { Calculator, Sparkles, Calendar } from "lucide-react";
 
 const lifePathDefinitions: Record<number, string> = {
-  1: "Le Leader — Vous etes ne(e) pour diriger, innover et ouvrir de nouvelles voies. Independant(e) et determine(e), vous avez le courage de suivre votre propre chemin. En couple, vous devez apprendre a partager le pouvoir et a ecouter l'autre.",
-  2: "Le Mediateur — Vous etes fait(e) pour la cooperation, la diplomatie et l'harmonie. Sensible et intuitif(ve), vous excellez dans les relations et la construction de ponts entre les personnes. Votre force reside dans l'ecoute et la patience.",
-  3: "Le Communicant — Vous portez la joie, la creativite et l'expression de soi. Votre nature enthousiaste inspire les autres. En relation, vous apportez legerete et optimisme, mais devez veiller a ne pas fuir les sujets profonds.",
-  4: "Le Batisseur — Vous incarnez la stabilite, l'ordre et le travail methodique. Fiable et perseverant(e), vous construisez des fondations solides pour votre famille. Votre defi : accepter l'imprevu et lacher prise sur le controle.",
-  5: "L'Aventurier — Vous etes anime(e) par la liberte, le changement et l'experience. Curieux(se) et adaptable, vous avez besoin de mouvement. En couple, le defi est de concilier votre besoin d'independance avec l'engagement.",
-  6: "Le Responsable — Vous etes le pilier de la famille et des relations. Aimant(e), protecteur(trice) et devoue(e), vous cherchez l'harmonie au foyer. Attention a ne pas vous oublier en voulant trop prendre soin des autres.",
-  7: "Le Chercheur — Vous etes guide(e) par la reflexion, l'analyse et la quete de sens. Introspectif(ve) et spirituel(le), vous cherchez a comprendre les mysteres de la vie. En relation, apprenez a ouvrir votre monde interieur.",
-  8: "Le Realisateur — Vous etes fait(e) pour le pouvoir, l'abondance et la reussite materielle. Ambitieux(se) et strategique, vous savez mener des projets a bien. En famille, equilibrez ambition professionnelle et presence affective.",
-  9: "L'Humaniste — Vous portez la compassion, la generosite et l'ideal. Altruiste et sage, vous aspirez a un monde meilleur. En couple, apprenez a recevoir autant que vous donnez et a poser vos limites.",
-  11: "Le Maitre Inspirateur — Nombre Maitre. Vous possedez une intuition exceptionnelle et une sensibilite elevee. Vous etes fait(e) pour inspirer et elever les autres par votre vision. Votre defi est de gerer l'intensite emotionnelle dans vos relations.",
-  22: "Le Maitre Batisseur — Nombre Maitre. Vous avez la capacite de concretiser de grands projets et de transformer vos reves en realite. Votre vision est vaste. En famille, vous etes un pilier, mais devez apprendre a deleguer.",
-  33: "Le Maitre Enseignant — Nombre Maitre. Vous incarnez l'amour inconditionnel et le devouement absolu. Votre mission est de guerir, enseigner et elever la conscience. Votre defi : ne pas porter le poids du monde sur vos epaules.",
+  1: "Le Leader — Vous êtes né(e) pour diriger, innover et ouvrir de nouvelles voies. Indépendant(e) et déterminé(e), vous avez le courage de suivre votre propre chemin. En couple, vous devez apprendre à partager le pouvoir et à écouter l'autre.",
+  2: "Le Médiateur — Vous êtes fait(e) pour la coopération, la diplomatie et l'harmonie. Sensible et intuitif(ve), vous excellez dans les relations et la construction de ponts entre les personnes. Votre force réside dans l'écoute et la patience.",
+  3: "Le Communicant — Vous portez la joie, la créativité et l'expression de soi. Votre nature enthousiaste inspire les autres. En relation, vous apportez légèreté et optimisme, mais devez veiller à ne pas fuir les sujets profonds.",
+  4: "Le Bâtisseur — Vous incarnez la stabilité, l'ordre et le travail méthodique. Fiable et persévérant(e), vous construisez des fondations solides pour votre famille. Votre défi : accepter l'imprévu et lâcher prise sur le contrôle.",
+  5: "L'Aventurier — Vous êtes animé(e) par la liberté, le changement et l'expérience. Curieux(se) et adaptable, vous avez besoin de mouvement. En couple, le défi est de concilier votre besoin d'indépendance avec l'engagement.",
+  6: "Le Responsable — Vous êtes le pilier de la famille et des relations. Aimant(e), protecteur(trice) et dévoué(e), vous cherchez l'harmonie au foyer. Attention à ne pas vous oublier en voulant trop prendre soin des autres.",
+  7: "Le Chercheur — Vous êtes guidé(e) par la réflexion, l'analyse et la quête de sens. Introspectif(ve) et spirituel(le), vous cherchez à comprendre les mystères de la vie. En relation, apprenez à ouvrir votre monde intérieur.",
+  8: "Le Réalisateur — Vous êtes fait(e) pour le pouvoir, l'abondance et la réussite matérielle. Ambitieux(se) et stratégique, vous savez mener des projets à bien. En famille, équilibrez ambition professionnelle et présence affective.",
+  9: "L'Humaniste — Vous portez la compassion, la générosité et l'idéal. Altruiste et sage, vous aspirez à un monde meilleur. En couple, apprenez à recevoir autant que vous donnez et à poser vos limites.",
+  11: "Le Maître Inspirateur — Nombre Maître. Vous possédez une intuition exceptionnelle et une sensibilité élevée. Vous êtes fait(e) pour inspirer et élever les autres par votre vision. Votre défi est de gérer l'intensité émotionnelle dans vos relations.",
+  22: "Le Maître Bâtisseur — Nombre Maître. Vous avez la capacité de concrétiser de grands projets et de transformer vos rêves en réalité. Votre vision est vaste. En famille, vous êtes un pilier, mais devez apprendre à déléguer.",
+  33: "Le Maître Enseignant — Nombre Maître. Vous incarnez l'amour inconditionnel et le dévouement absolu. Votre mission est de guérir, enseigner et élever la conscience. Votre défi : ne pas porter le poids du monde sur vos épaules.",
 };
 
 const personalYearDefinitions: Record<number, string> = {
-  1: "Annee de Nouveaux Departs — C'est le moment d'initier de nouveaux projets, de prendre des decisions importantes et de poser les bases de votre avenir. En couple, c'est le temps du renouveau et des nouvelles resolutions a deux.",
-  2: "Annee de Patience et Cooperation — Une periode de gestation ou les choses murissent doucement. Privilegiez l'ecoute, la diplomatie et le travail d'equipe dans votre couple. Les resultats viendront avec le temps.",
-  3: "Annee d'Expression et Creativite — L'heure est a la communication, aux sorties et a la joie de vivre. Exprimez vos sentiments, partagez des moments legers en couple. Une annee favorable aux projets creatifs communs.",
-  4: "Annee de Construction et Effort — Il faut batir, organiser, structurer. C'est le moment de consolider les bases de votre relation ou de votre famille. Travail, discipline et perseverance sont les mots cles.",
-  5: "Annee de Changement et Liberte — Attendez-vous a des bouleversements, des voyages ou des prises de conscience. En couple, c'est le moment de casser la routine et de retrouver la flamme. Restez flexible.",
-  6: "Annee de Responsabilite et Famille — Les questions de foyer, d'engagement et de responsabilite sont au centre. C'est une annee ideale pour renforcer les liens familiaux, se marier ou fonder un foyer.",
-  7: "Annee de Reflexion et Introspection — Prenez du recul, analysez votre parcours et vos relations. C'est le moment de la spiritualite, de la meditation et de la comprehension profonde de soi et de l'autre.",
-  8: "Annee de Recolte et Abondance — Les efforts des annees precedentes portent leurs fruits. C'est une periode de realisations concretes. En couple, les projets materiels communs avancent. Gerez bien le pouvoir.",
-  9: "Annee de Bilan et Achevement — Un cycle se termine. C'est le moment de faire le tri, de pardonner et de lacher ce qui ne sert plus votre evolution. Preparez-vous a un nouveau cycle. En couple, la sincerite est essentielle.",
+  1: "Année de Nouveaux Départs — C'est le moment d'initier de nouveaux projets, de prendre des décisions importantes et de poser les bases de votre avenir. En couple, c'est le temps du renouveau et des nouvelles résolutions à deux.",
+  2: "Année de Patience et Coopération — Une période de gestation où les choses mûrissent doucement. Privilégiez l'écoute, la diplomatie et le travail d'équipe dans votre couple. Les résultats viendront avec le temps.",
+  3: "Année d'Expression et Créativité — L'heure est à la communication, aux sorties et à la joie de vivre. Exprimez vos sentiments, partagez des moments légers en couple. Une année favorable aux projets créatifs communs.",
+  4: "Année de Construction et Effort — Il faut bâtir, organiser, structurer. C'est le moment de consolider les bases de votre relation ou de votre famille. Travail, discipline et persévérance sont les mots clés.",
+  5: "Année de Changement et Liberté — Attendez-vous à des bouleversements, des voyages ou des prises de conscience. En couple, c'est le moment de casser la routine et de retrouver la flamme. Restez flexible.",
+  6: "Année de Responsabilité et Famille — Les questions de foyer, d'engagement et de responsabilité sont au centre. C'est une année idéale pour renforcer les liens familiaux, se marier ou fonder un foyer.",
+  7: "Année de Réflexion et Introspection — Prenez du recul, analysez votre parcours et vos relations. C'est le moment de la spiritualité, de la méditation et de la compréhension profonde de soi et de l'autre.",
+  8: "Année de Récolte et Abondance — Les efforts des années précédentes portent leurs fruits. C'est une période de réalisations concrètes. En couple, les projets matériels communs avancent. Gérez bien le pouvoir.",
+  9: "Année de Bilan et Achèvement — Un cycle se termine. C'est le moment de faire le tri, de pardonner et de lâcher ce qui ne sert plus votre évolution. Préparez-vous à un nouveau cycle. En couple, la sincérité est essentielle.",
 };
 
 function reduceToSingleDigit(num: number): number {
@@ -76,10 +76,10 @@ export default function LifePathCalculator() {
       <div className="text-center mb-6">
         <h3 className="font-serif text-2xl font-bold mb-2 flex items-center justify-center gap-2">
           <Calculator className="w-5 h-5 text-primary" />
-          Calculateur Numerologique
+          Calculateur Numérologique
         </h3>
         <p className="text-sm text-muted-foreground">
-          Decouvrez votre Chemin de Vie et votre Annee Personnelle a partir de votre date de naissance.
+          Découvrez votre Chemin de Vie et votre Année Personnelle à partir de votre date de naissance.
         </p>
       </div>
       
@@ -104,7 +104,7 @@ export default function LifePathCalculator() {
           className="w-full bg-primary text-primary-foreground font-semibold py-3 rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
         >
           <Sparkles className="w-4 h-4" />
-          Reveler mes nombres
+          Révéler mes nombres
         </button>
       </div>
       
@@ -124,7 +124,7 @@ export default function LifePathCalculator() {
               {lifePathResult}
             </div>
             <p data-testid="text-life-path-definition" className="text-sm text-muted-foreground leading-relaxed text-left bg-white/5 rounded-xl p-4 border border-white/5">
-              {lifePathDefinitions[lifePathResult] || "Ce nombre revele votre parcours, vos talents et vos defis dans cette vie."}
+              {lifePathDefinitions[lifePathResult] || "Ce nombre révèle votre parcours, vos talents et vos défis dans cette vie."}
             </p>
           </div>
 
@@ -132,19 +132,19 @@ export default function LifePathCalculator() {
           <div className="text-center">
             <div className="inline-flex items-center gap-2 mb-3">
               <Calendar className="w-4 h-4 text-primary" />
-              <span className="text-sm text-muted-foreground uppercase tracking-widest font-semibold">Annee Personnelle {new Date().getFullYear()}</span>
+              <span className="text-sm text-muted-foreground uppercase tracking-widest font-semibold">Année Personnelle {new Date().getFullYear()}</span>
             </div>
             <div data-testid="text-personal-year-number" className="text-6xl font-serif font-bold text-primary mb-3 glow-text">
               {personalYearResult}
             </div>
             <p data-testid="text-personal-year-definition" className="text-sm text-muted-foreground leading-relaxed text-left bg-white/5 rounded-xl p-4 border border-white/5">
-              {personalYearDefinitions[personalYearResult] || "Cette annee personnelle influence vos energies et vos opportunites pour l'annee en cours."}
+              {personalYearDefinitions[personalYearResult] || "Cette année personnelle influence vos énergies et vos opportunités pour l'année en cours."}
             </p>
           </div>
 
           <div className="text-center pt-2">
             <p className="text-xs text-muted-foreground italic">
-              Pour une analyse approfondie de vos nombres et de vos dynamiques relationnelles, n'hesitez pas a prendre rendez-vous.
+              Pour une analyse approfondie de vos nombres et de vos dynamiques relationnelles, n'hésitez pas à prendre rendez-vous.
             </p>
           </div>
         </motion.div>

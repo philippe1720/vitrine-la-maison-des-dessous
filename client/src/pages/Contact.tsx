@@ -54,7 +54,7 @@ export default function Contact() {
       <div className="pt-32 pb-12 text-center">
         <h1 className="font-serif text-5xl md:text-6xl font-bold mb-6">Contactez-moi</h1>
         <p className="text-muted-foreground max-w-xl mx-auto">
-          Vous souhaitez prendre rendez-vous ou en savoir plus sur mon accompagnement ? Envoyez-moi un message et je vous repondrai dans les meilleurs delais.
+          Vous souhaitez prendre rendez-vous ou en savoir plus sur mon accompagnement ? Envoyez-moi un message et je vous répondrai dans les meilleurs délais.
         </p>
       </div>
       
@@ -79,7 +79,7 @@ export default function Contact() {
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
-                    <h5 className="font-medium text-foreground">Telephone</h5>
+                    <h5 className="font-medium text-foreground">Téléphone</h5>
                     <p className="text-muted-foreground" data-testid="text-phone">Sur rendez-vous</p>
                   </div>
                 </div>
@@ -89,7 +89,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <h5 className="font-medium text-foreground">Consultations</h5>
-                    <p className="text-muted-foreground" data-testid="text-location">En ligne (visio) ou en presentiel</p>
+                    <p className="text-muted-foreground" data-testid="text-location">En ligne (visio) ou en présentiel</p>
                   </div>
                 </div>
               </div>
@@ -102,7 +102,7 @@ export default function Contact() {
                 className="w-full h-full object-cover opacity-60 hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 flex items-center justify-center bg-black/40">
-                <p className="text-white font-serif text-xl font-bold italic px-4 text-center">"Chaque nombre porte en lui une cle de comprehension."</p>
+                <p className="text-white font-serif text-xl font-bold italic px-4 text-center">"Chaque nombre porte en lui une clé de compréhension."</p>
               </div>
             </div>
           </div>
@@ -146,7 +146,7 @@ export default function Contact() {
                   name="serviceInterest"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Service souhaite (Optionnel)</FormLabel>
+                      <FormLabel>Service souhaité (Optionnel)</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value || undefined}>
                         <FormControl>
                           <SelectTrigger data-testid="select-service" className="bg-background/50 border-white/10 focus:border-primary">
@@ -156,9 +156,9 @@ export default function Contact() {
                         <SelectContent>
                           <SelectItem value="coaching-conjugal">Coaching Conjugal</SelectItem>
                           <SelectItem value="coaching-familial">Coaching Familial</SelectItem>
-                          <SelectItem value="numerologie">Theme Numerologique</SelectItem>
+                          <SelectItem value="numerologie">Thème Numérologique</SelectItem>
                           <SelectItem value="tarot">Tirage de Tarot</SelectItem>
-                          <SelectItem value="other">Autre / Demande generale</SelectItem>
+                          <SelectItem value="other">Autre / Demande générale</SelectItem>
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -175,7 +175,7 @@ export default function Contact() {
                       <FormControl>
                         <Textarea 
                           data-testid="input-message"
-                          placeholder="Decrivez votre situation ou votre demande..." 
+                          placeholder="Décrivez votre situation ou votre demande..." 
                           className="min-h-[120px] bg-background/50 border-white/10 focus:border-primary"
                           {...field} 
                         />

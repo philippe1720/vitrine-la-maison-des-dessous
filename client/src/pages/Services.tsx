@@ -9,7 +9,7 @@ import { updateSEO } from "@/lib/seo";
 
 const categoryLabels: Record<string, string> = {
   all: "Tous",
-  numerology: "Numerologie",
+  numerology: "Numérologie",
   cartomancy: "Cartomancie",
   coaching: "Coaching",
 };
@@ -40,7 +40,7 @@ export default function Services() {
         
         <h1 className="font-serif text-5xl md:text-6xl font-bold mb-6">Mes Prestations</h1>
         <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-          Coaching conjugal et familial, themes numerologiques et tirage de tarot en option. Chaque accompagnement s'appuie sur la numerologie humaniste et ses fondements psychologiques.
+          Coaching conjugal et familial, thèmes numérologiques et tirage de tarot en option. Chaque accompagnement s'appuie sur la numérologie humaniste et ses fondements psychologiques.
         </p>
       </div>
       
@@ -75,7 +75,7 @@ export default function Services() {
         ) : (
           <div className="text-center py-20 border border-dashed border-white/10 rounded-2xl bg-white/5">
             <Sparkles className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-            <p className="text-muted-foreground text-lg">Aucun service trouve dans cette categorie pour le moment.</p>
+            <p className="text-muted-foreground text-lg">Aucun service trouvé dans cette catégorie pour le moment.</p>
           </div>
         )}
       </div>

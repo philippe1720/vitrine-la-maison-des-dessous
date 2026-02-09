@@ -11,7 +11,7 @@ export default function Navigation() {
   const links = [
     { href: "/", label: "Accueil" },
     { href: "/services", label: "Services" },
-    { href: "/about", label: "A propos" },
+    { href: "/about", label: "À propos" },
     { href: "/contact", label: "Contact" },
   ];
 

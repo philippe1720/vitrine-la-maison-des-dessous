@@ -49,7 +49,7 @@ export default function Booking() {
     queryKey: ["/api/availability", dateStr, selectedServiceId],
     queryFn: async () => {
       const res = await fetch(`/api/availability?date=${dateStr}&serviceId=${selectedServiceId}`);
-      if (!res.ok) throw new Error("Erreur lors du chargement des creneaux");
+      if (!res.ok) throw new Error("Erreur lors du chargement des créneaux");
       return res.json();
     },
     enabled: !!dateStr && !!selectedServiceId,
@@ -95,7 +95,7 @@ export default function Booking() {
           >
             <Card className="p-8">
               <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-6" />
-              <h2 className="font-serif text-2xl font-bold mb-4">Reservation confirmee</h2>
+              <h2 className="font-serif text-2xl font-bold mb-4">Réservation confirmée</h2>
               <p className="text-muted-foreground mb-2">
                 {selectedService?.title}
               </p>
@@ -106,7 +106,7 @@ export default function Booking() {
                 {selectedSlot?.startTime} - {selectedSlot?.endTime}
               </p>
               <p className="text-sm text-muted-foreground mb-6">
-                Finalisez votre reservation en effectuant le paiement ci-dessous.
+                Finalisez votre réservation en effectuant le paiement ci-dessous.
               </p>
               <a
                 href={paymentLink}
@@ -137,7 +137,7 @@ export default function Booking() {
           Prendre rendez-vous
         </h1>
         <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-          Choisissez votre prestation, selectionnez une date et un creneau horaire, puis finalisez votre reservation.
+          Choisissez votre prestation, sélectionnez une date et un créneau horaire, puis finalisez votre réservation.
         </p>
       </div>
 
@@ -222,13 +222,13 @@ export default function Booking() {
               <h2 className="font-serif text-xl font-semibold mb-4 flex items-center gap-2">
                 <span className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary text-sm font-bold">3</span>
                 <Clock className="w-5 h-5" />
-                Choisissez un creneau
+                Choisissez un créneau
               </h2>
 
               {!selectedServiceId || !selectedDate ? (
                 <Card className="p-6 text-center">
                   <p className="text-muted-foreground text-sm">
-                    Selectionnez d'abord une prestation et une date pour voir les creneaux disponibles.
+                    Sélectionnez d'abord une prestation et une date pour voir les créneaux disponibles.
                   </p>
                 </Card>
               ) : slotsLoading ? (
@@ -255,7 +255,7 @@ export default function Booking() {
               ) : (
                 <Card className="p-6 text-center">
                   <p className="text-muted-foreground text-sm">
-                    Aucun creneau disponible pour cette date. Essayez une autre date.
+                    Aucun créneau disponible pour cette date. Essayez une autre date.
                   </p>
                 </Card>
               )}
@@ -303,7 +303,7 @@ export default function Booking() {
                 transition={{ duration: 0.3 }}
               >
                 <Card className="p-6 border-primary/30 bg-primary/5">
-                  <h3 className="font-serif text-lg font-semibold mb-3">Recapitulatif</h3>
+                  <h3 className="font-serif text-lg font-semibold mb-3">Récapitulatif</h3>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between gap-4 flex-wrap">
                       <span className="text-muted-foreground">Prestation</span>
@@ -340,7 +340,7 @@ export default function Booking() {
               {bookingMutation.isPending ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  Reservation en cours...
+                  Réservation en cours...
                 </>
               ) : (
                 <>
@@ -352,7 +352,7 @@ export default function Booking() {
 
             {bookingMutation.isError && (
               <p className="text-red-400 text-sm text-center" data-testid="text-booking-error">
-                {(bookingMutation.error as any)?.message || "Une erreur est survenue. Veuillez reessayer."}
+                {(bookingMutation.error as any)?.message || "Une erreur est survenue. Veuillez réessayer."}
               </p>
             )}
           </div>

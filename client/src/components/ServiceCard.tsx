@@ -5,7 +5,7 @@ import { CalendarDays } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const categoryLabels: Record<string, string> = {
-  numerology: "Numerologie",
+  numerology: "Numérologie",
   cartomancy: "Cartomancie",
   coaching: "Coaching",
 };
@@ -48,7 +48,7 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
         
         <div className="mt-auto flex items-center justify-between gap-4 border-t border-white/5 pt-4">
           <div className="flex flex-col">
-            <span className="text-xs text-muted-foreground uppercase tracking-wider">Duree</span>
+            <span className="text-xs text-muted-foreground uppercase tracking-wider">Durée</span>
             <span className="text-sm font-medium text-foreground">{service.duration}</span>
           </div>
           

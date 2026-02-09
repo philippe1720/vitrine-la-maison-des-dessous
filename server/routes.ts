@@ -9,28 +9,28 @@ import { z } from "zod";
 import { sendBookingNotification } from "./email";
 
 const TAROT_CARDS = [
-  { name: "Le Bateleur", image: "magician", upright: "Nouveau depart, initiative, creativite et potentiel. Vous avez toutes les ressources en main.", reversed: "Manque de confiance, hesitation, potentiel non exploite. Il est temps d'oser." },
-  { name: "La Papesse", image: "high_priestess", upright: "Intuition, sagesse interieure et patience. Ecoutez votre voix profonde.", reversed: "Secrets caches, deconnexion de soi. Prenez le temps de vous retrouver." },
-  { name: "L'Imperatrice", image: "empress", upright: "Abondance, fertilite emotionnelle et epanouissement dans les liens. L'amour est present.", reversed: "Dependance affective, etouffement dans la relation. Retrouvez votre autonomie." },
-  { name: "L'Empereur", image: "emperor", upright: "Stabilite, autorite bienveillante et structure. Vos bases relationnelles sont solides.", reversed: "Rigidite, controle excessif. Apprenez a lacher prise dans vos relations." },
-  { name: "Le Pape", image: "hierophant", upright: "Guidance, transmission et valeurs partagees. Un mentor ou un guide peut vous eclairer.", reversed: "Remise en question des conventions. Trouvez votre propre chemin." },
-  { name: "L'Amoureux", image: "lovers", upright: "Choix du coeur, union et harmonie. Une decision importante en matiere de relation se presente.", reversed: "Conflit interieur, indecision amoureuse. Clarifiez vos desirs profonds." },
-  { name: "Le Chariot", image: "chariot", upright: "Determination, avancee et victoire sur les obstacles relationnels. Foncez avec confiance.", reversed: "Dispersion, manque de direction. Recentrez vos energies sur l'essentiel." },
-  { name: "La Justice", image: "justice", upright: "Equilibre, equite et verite dans vos relations. La clarte s'installe.", reversed: "Desequilibre, injustice ressentie. Retrouvez l'harmonie par le dialogue." },
-  { name: "L'Hermite", image: "hermit", upright: "Introspection, solitude choisie et sagesse. Prenez du recul pour mieux avancer.", reversed: "Isolement subi, repli sur soi. Reconnectez-vous a vos proches." },
-  { name: "La Roue de Fortune", image: "wheel", upright: "Changement positif, cycle nouveau et opportunite. La chance tourne en votre faveur.", reversed: "Resistance au changement, stagnation. Acceptez les transformations necessaires." },
-  { name: "La Force", image: "strength", upright: "Courage interieur, maitrise de soi et douceur. Votre force reside dans la bienveillance.", reversed: "Doute de soi, faiblesse passagere. Reconnectez-vous a votre puissance interieure." },
-  { name: "Le Pendu", image: "hanged_man", upright: "Lacher-prise, nouveau regard et sacrifice constructif. Changez de perspective.", reversed: "Blocage, sacrifice inutile. Arretez de vous oublier pour les autres." },
-  { name: "L'Arcane Sans Nom", image: "death", upright: "Transformation profonde, fin d'un cycle et renaissance. Un renouveau s'annonce.", reversed: "Resistance a la transformation. Ce qui doit finir doit finir pour renaître." },
-  { name: "Temperance", image: "temperance", upright: "Equilibre, patience et harmonie. La moderation apporte la paix dans vos relations.", reversed: "Exces, impatience, desequilibre. Retrouvez la mesure et la serenite." },
-  { name: "Le Diable", image: "devil", upright: "Passions, attachements et tentations. Prenez conscience de ce qui vous enchaine.", reversed: "Liberation, prise de conscience. Vous vous liberez de schemas toxiques." },
-  { name: "La Maison Dieu", image: "tower", upright: "Bouleversement, revelation et reconstruction. Ce choc est necessaire pour avancer.", reversed: "Peur du changement, crise evitee de justesse. Anticipez les transformations." },
-  { name: "L'Etoile", image: "star", upright: "Espoir, inspiration et serenite. Un avenir lumineux se dessine pour vos relations.", reversed: "Decouragement passager, perte de foi. Gardez confiance, la lumiere revient." },
-  { name: "La Lune", image: "moon", upright: "Emotions profondes, intuition et monde interieur. Explorez vos sentiments caches.", reversed: "Confusion, illusions et peurs. Distinguez le vrai du faux dans vos relations." },
-  { name: "Le Soleil", image: "sun", upright: "Joie, reussite et bonheur partage. Vos relations s'illuminent et s'epanouissent.", reversed: "Joie masquee, optimisme excessif. Restez ancre(e) dans la realite." },
-  { name: "Le Jugement", image: "judgement", upright: "Renouveau, appel interieur et pardon. Un nouveau chapitre relationnel s'ouvre.", reversed: "Difficulte a pardonner, regrets. Liberez-vous du poids du passe." },
-  { name: "Le Monde", image: "world", upright: "Accomplissement, plenitude et aboutissement. Vos efforts relationnels portent leurs fruits.", reversed: "Inachevement, objectif non atteint. Perseverez, vous y etes presque." },
-  { name: "Le Mat", image: "fool", upright: "Liberte, aventure et nouveau depart sans attache. Lancez-vous avec confiance.", reversed: "Imprudence, manque de reflexion. Mesurez les consequences avant d'agir." },
+  { name: "Le Bateleur", image: "magician", upright: "Nouveau départ, initiative, créativité et potentiel. Vous avez toutes les ressources en main.", reversed: "Manque de confiance, hésitation, potentiel non exploité. Il est temps d'oser." },
+  { name: "La Papesse", image: "high_priestess", upright: "Intuition, sagesse intérieure et patience. Écoutez votre voix profonde.", reversed: "Secrets cachés, déconnexion de soi. Prenez le temps de vous retrouver." },
+  { name: "L'Impératrice", image: "empress", upright: "Abondance, fertilité émotionnelle et épanouissement dans les liens. L'amour est présent.", reversed: "Dépendance affective, étouffement dans la relation. Retrouvez votre autonomie." },
+  { name: "L'Empereur", image: "emperor", upright: "Stabilité, autorité bienveillante et structure. Vos bases relationnelles sont solides.", reversed: "Rigidité, contrôle excessif. Apprenez à lâcher prise dans vos relations." },
+  { name: "Le Pape", image: "hierophant", upright: "Guidance, transmission et valeurs partagées. Un mentor ou un guide peut vous éclairer.", reversed: "Remise en question des conventions. Trouvez votre propre chemin." },
+  { name: "L'Amoureux", image: "lovers", upright: "Choix du cœur, union et harmonie. Une décision importante en matière de relation se présente.", reversed: "Conflit intérieur, indécision amoureuse. Clarifiez vos désirs profonds." },
+  { name: "Le Chariot", image: "chariot", upright: "Détermination, avancée et victoire sur les obstacles relationnels. Foncez avec confiance.", reversed: "Dispersion, manque de direction. Recentrez vos énergies sur l'essentiel." },
+  { name: "La Justice", image: "justice", upright: "Équilibre, équité et vérité dans vos relations. La clarté s'installe.", reversed: "Déséquilibre, injustice ressentie. Retrouvez l'harmonie par le dialogue." },
+  { name: "L'Hermite", image: "hermit", upright: "Introspection, solitude choisie et sagesse. Prenez du recul pour mieux avancer.", reversed: "Isolement subi, repli sur soi. Reconnectez-vous à vos proches." },
+  { name: "La Roue de Fortune", image: "wheel", upright: "Changement positif, cycle nouveau et opportunité. La chance tourne en votre faveur.", reversed: "Résistance au changement, stagnation. Acceptez les transformations nécessaires." },
+  { name: "La Force", image: "strength", upright: "Courage intérieur, maîtrise de soi et douceur. Votre force réside dans la bienveillance.", reversed: "Doute de soi, faiblesse passagère. Reconnectez-vous à votre puissance intérieure." },
+  { name: "Le Pendu", image: "hanged_man", upright: "Lâcher-prise, nouveau regard et sacrifice constructif. Changez de perspective.", reversed: "Blocage, sacrifice inutile. Arrêtez de vous oublier pour les autres." },
+  { name: "L'Arcane Sans Nom", image: "death", upright: "Transformation profonde, fin d'un cycle et renaissance. Un renouveau s'annonce.", reversed: "Résistance à la transformation. Ce qui doit finir doit finir pour renaître." },
+  { name: "Tempérance", image: "temperance", upright: "Équilibre, patience et harmonie. La modération apporte la paix dans vos relations.", reversed: "Excès, impatience, déséquilibre. Retrouvez la mesure et la sérénité." },
+  { name: "Le Diable", image: "devil", upright: "Passions, attachements et tentations. Prenez conscience de ce qui vous enchaîne.", reversed: "Libération, prise de conscience. Vous vous libérez de schémas toxiques." },
+  { name: "La Maison Dieu", image: "tower", upright: "Bouleversement, révélation et reconstruction. Ce choc est nécessaire pour avancer.", reversed: "Peur du changement, crise évitée de justesse. Anticipez les transformations." },
+  { name: "L'Étoile", image: "star", upright: "Espoir, inspiration et sérénité. Un avenir lumineux se dessine pour vos relations.", reversed: "Découragement passager, perte de foi. Gardez confiance, la lumière revient." },
+  { name: "La Lune", image: "moon", upright: "Émotions profondes, intuition et monde intérieur. Explorez vos sentiments cachés.", reversed: "Confusion, illusions et peurs. Distinguez le vrai du faux dans vos relations." },
+  { name: "Le Soleil", image: "sun", upright: "Joie, réussite et bonheur partagé. Vos relations s'illuminent et s'épanouissent.", reversed: "Joie masquée, optimisme excessif. Restez ancré(e) dans la réalité." },
+  { name: "Le Jugement", image: "judgement", upright: "Renouveau, appel intérieur et pardon. Un nouveau chapitre relationnel s'ouvre.", reversed: "Difficulté à pardonner, regrets. Libérez-vous du poids du passé." },
+  { name: "Le Monde", image: "world", upright: "Accomplissement, plénitude et aboutissement. Vos efforts relationnels portent leurs fruits.", reversed: "Inachèvement, objectif non atteint. Persévérez, vous y êtes presque." },
+  { name: "Le Mat", image: "fool", upright: "Liberté, aventure et nouveau départ sans attache. Lancez-vous avec confiance.", reversed: "Imprudence, manque de réflexion. Mesurez les conséquences avant d'agir." },
 ];
 
 function drawThreeCards() {
@@ -39,7 +39,7 @@ function drawThreeCards() {
   return selected.map(card => {
     const reversed = Math.random() < 0.3;
     return {
-      name: card.name + (reversed ? " (Inversee)" : ""),
+      name: card.name + (reversed ? " (Inversée)" : ""),
       image: card.image,
       meaning: reversed ? card.reversed : card.upright,
       reversed,
@@ -48,24 +48,24 @@ function drawThreeCards() {
 }
 
 function generateInterpretation(question: string, cards: { name: string; meaning: string; reversed: boolean }[]) {
-  const positions = ["Le Passe / La Situation", "Le Present / Le Defi", "L'Avenir / Le Conseil"];
+  const positions = ["Le Passé / La Situation", "Le Présent / Le Défi", "L'Avenir / Le Conseil"];
   let interpretation = `Votre question : "${question}"\n\n`;
   
   cards.forEach((card, i) => {
     interpretation += `${positions[i]} — ${card.name}\n${card.meaning}\n\n`;
   });
   
-  interpretation += "Synthese : ";
+  interpretation += "Synthèse : ";
   
   const reversedCount = cards.filter(c => c.reversed).length;
   if (reversedCount === 0) {
-    interpretation += "Les trois cartes sont a l'endroit, ce qui indique une energie globalement positive et fluide. Votre situation evolue dans le bon sens. Continuez sur cette lancee et restez a l'ecoute de votre intuition pour nourrir vos relations.";
+    interpretation += "Les trois cartes sont à l'endroit, ce qui indique une énergie globalement positive et fluide. Votre situation évolue dans le bon sens. Continuez sur cette lancée et restez à l'écoute de votre intuition pour nourrir vos relations.";
   } else if (reversedCount === 1) {
-    interpretation += "Une carte inversee signale un point d'attention dans votre parcours. Prenez le temps d'explorer ce blocage specifique — il contient une cle importante pour l'evolution de vos relations. Le reste du tirage est encourageant.";
+    interpretation += "Une carte inversée signale un point d'attention dans votre parcours. Prenez le temps d'explorer ce blocage spécifique — il contient une clé importante pour l'évolution de vos relations. Le reste du tirage est encourageant.";
   } else if (reversedCount === 2) {
-    interpretation += "Deux cartes inversees suggerent des tensions ou des resistances a travailler. C'est une invitation a l'introspection et au dialogue. Des ajustements dans votre maniere d'interagir avec vos proches sont necessaires pour retrouver l'harmonie.";
+    interpretation += "Deux cartes inversées suggèrent des tensions ou des résistances à travailler. C'est une invitation à l'introspection et au dialogue. Des ajustements dans votre manière d'interagir avec vos proches sont nécessaires pour retrouver l'harmonie.";
   } else {
-    interpretation += "Les trois cartes inversees revelent une periode de profonde remise en question. C'est un moment charniere qui demande du courage et de l'honnetete envers vous-meme. Un accompagnement personnalise pourrait vous aider a traverser cette phase de transformation.";
+    interpretation += "Les trois cartes inversées révèlent une période de profonde remise en question. C'est un moment charnière qui demande du courage et de l'honnêteté envers vous-même. Un accompagnement personnalisé pourrait vous aider à traverser cette phase de transformation.";
   }
   
   return interpretation;
@@ -121,7 +121,7 @@ export async function registerRoutes(
       
       if (count >= 3) {
         return res.status(429).json({
-          message: "Vous avez atteint la limite de 3 tirages gratuits. Reservez une consultation privee pour aller plus loin.",
+          message: "Vous avez atteint la limite de 3 tirages gratuits. Réservez une consultation privée pour aller plus loin.",
         });
       }
       
@@ -165,7 +165,7 @@ export async function registerRoutes(
       const dateStr = req.query.date as string;
       const serviceIdStr = req.query.serviceId as string;
       if (!dateStr || !serviceIdStr) {
-        return res.status(400).json({ message: "Les parametres date et serviceId sont requis" });
+        return res.status(400).json({ message: "Les paramètres date et serviceId sont requis" });
       }
 
       const serviceId = Number(serviceIdStr);
@@ -251,7 +251,7 @@ export async function registerRoutes(
       });
 
       if (conflict) {
-        return res.status(409).json({ message: "Ce creneau n'est plus disponible. Veuillez en choisir un autre." });
+        return res.status(409).json({ message: "Ce créneau n'est plus disponible. Veuillez en choisir un autre." });
       }
 
       const booking = await storage.createBooking({
@@ -311,7 +311,7 @@ async function seedDatabase() {
   if (existingServices.length === 0) {
     await storage.createService({
       title: "Coaching Conjugal",
-      description: "Un accompagnement personnalise pour les couples. Grace a la numerologie humaniste, nous analysons vos chemins de vie respectifs, vos compatibilites et vos zones de friction pour construire une relation plus harmonieuse et epanouissante.",
+      description: "Un accompagnement personnalisé pour les couples. Grâce à la numérologie humaniste, nous analysons vos chemins de vie respectifs, vos compatibilités et vos zones de friction pour construire une relation plus harmonieuse et épanouissante.",
       price: "120 \u20ac",
       duration: "90 min",
       category: "coaching",
@@ -320,8 +320,8 @@ async function seedDatabase() {
     });
 
     await storage.createService({
-      title: "Coaching Familial Numerologique",
-      description: "Explorez les dynamiques de votre famille a travers la lecture des nombres de chaque membre. Comprenez les roles, les tensions et les forces de votre cellule familiale pour favoriser une communication plus fluide et des liens plus forts.",
+      title: "Coaching Familial Numérologique",
+      description: "Explorez les dynamiques de votre famille à travers la lecture des nombres de chaque membre. Comprenez les rôles, les tensions et les forces de votre cellule familiale pour favoriser une communication plus fluide et des liens plus forts.",
       price: "140 \u20ac",
       duration: "2h",
       category: "coaching",
@@ -330,8 +330,8 @@ async function seedDatabase() {
     });
 
     await storage.createService({
-      title: "Theme Numerologique Complet",
-      description: "Decouvrez votre chemin de vie, votre annee personnelle, vos defis et vos potentiels caches. La numerologie humaniste, avec sa dimension psychologique, revele vos mecanismes profonds et vous donne les cles pour mieux vous comprendre.",
+      title: "Thème Numérologique Complet",
+      description: "Découvrez votre chemin de vie, votre année personnelle, vos défis et vos potentiels cachés. La numérologie humaniste, avec sa dimension psychologique, révèle vos mécanismes profonds et vous donne les clés pour mieux vous comprendre.",
       price: "120 \u20ac",
       duration: "75 min",
       category: "numerology",
@@ -340,8 +340,8 @@ async function seedDatabase() {
     });
 
     await storage.createService({
-      title: "Numerologie Personnalisee",
-      description: "Un accompagnement sur mesure qui explore en profondeur votre profil numerologique. Chemin de vie, annee personnelle et cycles : tous les aspects sont analyses pour vous donner des cles concretes de comprehension et d'evolution.",
+      title: "Numérologie Personnalisée",
+      description: "Un accompagnement sur mesure qui explore en profondeur votre profil numérologique. Chemin de vie, année personnelle et cycles : tous les aspects sont analysés pour vous donner des clés concrètes de compréhension et d'évolution.",
       price: "50 \u20ac",
       duration: "60 min",
       category: "numerology",
@@ -351,7 +351,7 @@ async function seedDatabase() {
 
     await storage.createService({
       title: "Consultation Cartomancie 60 min",
-      description: "Une consultation complete de cartomancie pour eclairer une situation specifique, une question ou un choix important. Un outil intuitif au service de votre reflexion et de votre cheminement personnel.",
+      description: "Une consultation complète de cartomancie pour éclairer une situation spécifique, une question ou un choix important. Un outil intuitif au service de votre réflexion et de votre cheminement personnel.",
       price: "50 \u20ac",
       duration: "60 min",
       category: "cartomancy",
@@ -361,7 +361,7 @@ async function seedDatabase() {
 
     await storage.createService({
       title: "Consultation Cartomancie 30 min",
-      description: "Une consultation express de cartomancie pour une question precise. Ideal pour un eclairage rapide sur une situation ou un choix a faire.",
+      description: "Une consultation express de cartomancie pour une question précise. Idéal pour un éclairage rapide sur une situation ou un choix à faire.",
       price: "30 \u20ac",
       duration: "30 min",
       category: "cartomancy",
@@ -370,8 +370,8 @@ async function seedDatabase() {
     });
   } else {
     const priceCorrections: Record<string, string> = {
-      "Theme Numerologique Complet": "120 \u20ac",
-      "Numerologie Personnalisee": "50 \u20ac",
+      "Thème Numérologique Complet": "120 \u20ac",
+      "Numérologie Personnalisée": "50 \u20ac",
       "Consultation Cartomancie 60 min": "50 \u20ac",
       "Consultation Cartomancie 30 min": "30 \u20ac",
     };
@@ -407,23 +407,23 @@ async function seedDatabase() {
   if (existingTestimonials.length === 0) {
     await storage.createTestimonial({
       name: "Sophie et Marc L.",
-      content: "Philippe a su mettre des mots sur ce que nous ressentions sans pouvoir l'exprimer. La lecture de nos chemins de vie respectifs nous a permis de comprendre pourquoi nous bloquions sur certains sujets. Depuis, notre communication a completement change.",
+      content: "Philippe a su mettre des mots sur ce que nous ressentions sans pouvoir l'exprimer. La lecture de nos chemins de vie respectifs nous a permis de comprendre pourquoi nous bloquions sur certains sujets. Depuis, notre communication a complètement changé.",
       rating: 5,
       role: "Coaching Conjugal"
     });
 
     await storage.createTestimonial({
       name: "Catherine D.",
-      content: "J'etais sceptique sur la numerologie, mais l'approche de Philippe est tellement ancree dans la psychologie que c'est devenu un veritable outil de comprehension de ma famille. Les dynamiques entre mes enfants et moi sont bien plus claires maintenant.",
+      content: "J'étais sceptique sur la numérologie, mais l'approche de Philippe est tellement ancrée dans la psychologie que c'est devenu un véritable outil de compréhension de ma famille. Les dynamiques entre mes enfants et moi sont bien plus claires maintenant.",
       rating: 5,
       role: "Coaching Familial"
     });
 
     await storage.createTestimonial({
       name: "Laurent et Nathalie B.",
-      content: "Nous etions au bord de la separation. Le theme numerologique de couple que Philippe a realise nous a ouvert les yeux sur nos modes de fonctionnement complementaires. Un grand merci pour cette approche bienveillante et eclairante.",
+      content: "Nous étions au bord de la séparation. Le thème numérologique de couple que Philippe a réalisé nous a ouvert les yeux sur nos modes de fonctionnement complémentaires. Un grand merci pour cette approche bienveillante et éclairante.",
       rating: 5,
-      role: "Compatibilite de Couple"
+      role: "Compatibilité de Couple"
     });
   }
 }

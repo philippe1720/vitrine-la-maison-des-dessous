@@ -47,7 +47,7 @@ const CARD_SYMBOLS: Record<string, string> = {
   fool: "0",
 };
 
-const POSITION_LABELS = ["Passe", "Present", "Avenir"];
+const POSITION_LABELS = ["Passé", "Présent", "Avenir"];
 
 export default function TarotDrawing() {
   const [email, setEmail] = useState("");
@@ -97,7 +97,7 @@ export default function TarotDrawing() {
       hasError = true;
     }
     if (!question || question.length < 5) {
-      setQuestionError("Veuillez poser une question (minimum 5 caracteres).");
+      setQuestionError("Veuillez poser une question (minimum 5 caractères).");
       hasError = true;
     }
     if (hasError) return;
@@ -123,7 +123,7 @@ export default function TarotDrawing() {
           Tirage de <span className="text-primary">3 Cartes</span>
         </h2>
         <p className="text-muted-foreground max-w-2xl mx-auto" data-testid="text-tarot-description">
-          Posez votre question et decouvrez ce que les cartes revelent sur votre situation. Passe, present, avenir : trois cartes pour eclairer votre chemin.
+          Posez votre question et découvrez ce que les cartes révèlent sur votre situation. Passé, présent, avenir : trois cartes pour éclairer votre chemin.
         </p>
       </div>
 
@@ -139,14 +139,14 @@ export default function TarotDrawing() {
           >
             <div className="bg-primary/10 border border-primary/30 rounded-2xl p-8">
               <Sparkles className="w-10 h-10 text-primary mx-auto mb-4" />
-              <h3 className="font-serif text-xl font-bold mb-3" data-testid="text-limit-heading">Vos 3 tirages gratuits sont utilises</h3>
+              <h3 className="font-serif text-xl font-bold mb-3" data-testid="text-limit-heading">Vos 3 tirages gratuits sont utilisés</h3>
               <p className="text-muted-foreground text-sm mb-6" data-testid="text-limit-message">
-                Pour une interpretation approfondie et personnalisee, reservez une consultation privee avec Philippe Niard.
+                Pour une interprétation approfondie et personnalisée, réservez une consultation privée avec Philippe Niard.
               </p>
               <Link href="/contact">
                 <Button data-testid="button-book-consultation-limit" className="rounded-full">
                   <ArrowRight className="w-4 h-4 mr-2" />
-                  Reserver une consultation privee
+                  Réserver une consultation privée
                 </Button>
               </Link>
             </div>
@@ -185,7 +185,7 @@ export default function TarotDrawing() {
                   data-testid="input-tarot-question"
                   value={question}
                   onChange={(e) => { setQuestion(e.target.value); setQuestionError(""); }}
-                  placeholder="Que souhaitez-vous savoir ? (ex: Comment ameliorer ma relation de couple ?)"
+                  placeholder="Que souhaitez-vous savoir ? (ex: Comment améliorer ma relation de couple ?)"
                   rows={3}
                   className="bg-white/5 border-white/10 resize-none"
                 />
@@ -202,7 +202,7 @@ export default function TarotDrawing() {
                 {drawMutation.isPending ? (
                   <>
                     <Loader2 className="w-5 h-5 animate-spin mr-2" />
-                    Les cartes se melangent...
+                    Les cartes se mélangent...
                   </>
                 ) : (
                   <>
@@ -248,7 +248,7 @@ export default function TarotDrawing() {
                       </span>
                       <div className="w-12 h-[1px] bg-primary/30 mx-auto my-2" />
                       <p className="text-xs text-center text-foreground/80 font-medium leading-tight" data-testid={`text-card-name-${index}`}>
-                        {card.name.replace(" (Inversee)", "")}
+                        {card.name.replace(" (Inversée)", "")}
                       </p>
                     </div>
                   </div>
@@ -264,7 +264,7 @@ export default function TarotDrawing() {
                       </p>
                       {card.reversed && (
                         <span className="inline-block text-[10px] uppercase tracking-wider text-red-400 bg-red-400/10 px-2 py-0.5 rounded-full mb-1" data-testid={`badge-reversed-${index}`}>
-                          Inversee
+                          Inversée
                         </span>
                       )}
                     </motion.div>
@@ -281,7 +281,7 @@ export default function TarotDrawing() {
                 className="max-w-2xl mx-auto"
               >
                 <div className="bg-white/5 border border-white/10 rounded-2xl p-6 md:p-8 mb-6">
-                  <h3 className="font-serif text-xl font-bold mb-4 text-primary" data-testid="text-interpretation-heading">Interpretation de votre tirage</h3>
+                  <h3 className="font-serif text-xl font-bold mb-4 text-primary" data-testid="text-interpretation-heading">Interprétation de votre tirage</h3>
                   {result.cards.map((card, i) => (
                     <div key={i} className="mb-4 last:mb-0" data-testid={`text-card-meaning-${i}`}>
                       <p className="text-sm font-semibold text-foreground mb-1">
@@ -294,9 +294,9 @@ export default function TarotDrawing() {
                   ))}
 
                   <div className="mt-6 pt-6 border-t border-white/10">
-                    <p className="text-sm font-semibold text-foreground mb-2" data-testid="text-synthesis-label">Synthese</p>
+                    <p className="text-sm font-semibold text-foreground mb-2" data-testid="text-synthesis-label">Synthèse</p>
                     <p className="text-muted-foreground text-sm leading-relaxed" data-testid="text-tarot-synthesis">
-                      {result.interpretation.split("Synthese : ")[1] || result.interpretation}
+                      {result.interpretation.split("Synthèse : ")[1] || result.interpretation}
                     </p>
                   </div>
                 </div>
@@ -312,14 +312,14 @@ export default function TarotDrawing() {
                     <Sparkles className="w-8 h-8 text-primary mx-auto mb-3" />
                     <h4 className="font-serif text-lg font-bold mb-2" data-testid="text-consultation-heading">Envie d'aller plus loin ?</h4>
                     <p className="text-muted-foreground text-sm mb-4" data-testid="text-consultation-message">
-                      Vous avez realise {result.readingCount} tirages. Pour une interpretation approfondie et personnalisee, reservez une consultation privee avec Philippe.
+                      Vous avez réalisé {result.readingCount} tirages. Pour une interprétation approfondie et personnalisée, réservez une consultation privée avec Philippe.
                     </p>
                     <Link href="/contact">
                       <Button
                         data-testid="button-book-consultation"
                         className="rounded-full"
                       >
-                        Reserver une consultation privee
+                        Réserver une consultation privée
                         <ArrowRight className="w-4 h-4 ml-2" />
                       </Button>
                     </Link>

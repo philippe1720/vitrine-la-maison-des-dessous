@@ -42,7 +42,7 @@ export default function About() {
               <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
               <div className="absolute bottom-8 left-8 right-8">
                 <h3 className="font-serif text-2xl font-bold text-white">Philippe Niard</h3>
-                <p className="text-primary/90 text-sm tracking-wider uppercase">Numerologue Humaniste & Coach Relationnel</p>
+                <p className="text-primary/90 text-sm tracking-wider uppercase">Numérologue Humaniste & Coach Relationnel</p>
               </div>
             </div>
             <div className="absolute -top-6 -left-6 w-24 h-24 border-t-2 border-l-2 border-primary/30 rounded-tl-3xl" />
@@ -57,25 +57,25 @@ export default function About() {
           >
             <h2 className="font-serif text-3xl text-foreground font-semibold">Mon parcours et ma vision</h2>
             <p>
-              Je suis Philippe Niard, coach specialise dans les relations conjugales et familiales. Mon outil principal est la <span className="text-primary font-medium">numerologie humaniste</span> — une approche qui se distingue clairement de la numerologie holistique ou esoterique.
+              Je suis Philippe Niard, coach spécialisé dans les relations conjugales et familiales. Mon outil principal est la <span className="text-primary font-medium">numérologie humaniste</span> — une approche qui se distingue clairement de la numérologie holistique ou ésotérique.
             </p>
             <p>
-              La numerologie humaniste s'appuie sur une base psychologique solide. Elle ne predit pas l'avenir : elle eclaire vos mecanismes profonds, vos besoins relationnels et vos schemas de fonctionnement. C'est un outil de comprehension de soi au service de la relation a l'autre.
+              La numérologie humaniste s'appuie sur une base psychologique solide. Elle ne prédit pas l'avenir : elle éclaire vos mécanismes profonds, vos besoins relationnels et vos schémas de fonctionnement. C'est un outil de compréhension de soi au service de la relation à l'autre.
             </p>
             <p>
-              Mon accompagnement s'adresse aux couples qui souhaitent mieux se comprendre, aux familles en quete d'harmonie, et a toute personne desirant eclairer ses dynamiques relationnelles. Si vous le souhaitez, je peux egalement completer nos seances par un <span className="text-primary font-medium">tirage de tarot</span>, pour apporter un eclairage supplementaire.
+              Mon accompagnement s'adresse aux couples qui souhaitent mieux se comprendre, aux familles en quête d'harmonie, et à toute personne désirant éclairer ses dynamiques relationnelles. Si vous le souhaitez, je peux également compléter nos séances par un <span className="text-primary font-medium">tirage de tarot</span>, pour apporter un éclairage supplémentaire.
             </p>
             
             <div className="pt-6 grid grid-cols-2 gap-6">
               <div className="bg-white/5 p-6 rounded-xl border border-white/5 hover:border-primary/30 transition-colors">
                 <Brain className="w-8 h-8 text-primary mb-3" />
                 <h4 className="font-serif font-bold text-foreground mb-1">Approche Psychologique</h4>
-                <p className="text-sm">La numerologie humaniste integre la dimension psychologique pour une lecture en profondeur.</p>
+                <p className="text-sm">La numérologie humaniste intègre la dimension psychologique pour une lecture en profondeur.</p>
               </div>
               <div className="bg-white/5 p-6 rounded-xl border border-white/5 hover:border-primary/30 transition-colors">
                 <Heart className="w-8 h-8 text-primary mb-3" />
-                <h4 className="font-serif font-bold text-foreground mb-1">Ecoute Bienveillante</h4>
-                <p className="text-sm">Un espace de confiance pour explorer vos relations en toute serenite.</p>
+                <h4 className="font-serif font-bold text-foreground mb-1">Écoute Bienveillante</h4>
+                <p className="text-sm">Un espace de confiance pour explorer vos relations en toute sérénité.</p>
               </div>
             </div>
           </motion.div>
@@ -93,7 +93,7 @@ export default function About() {
             <Users className="w-10 h-10 text-primary mx-auto mb-4" />
             <h3 className="font-serif text-xl font-bold mb-3 text-foreground">Coaching Conjugal</h3>
             <p className="text-muted-foreground text-sm leading-relaxed">
-              Comprendre les dynamiques de votre couple, identifier les points de friction et decouvrir les leviers d'harmonie grace a la lecture de vos nombres respectifs.
+              Comprendre les dynamiques de votre couple, identifier les points de friction et découvrir les leviers d'harmonie grâce à la lecture de vos nombres respectifs.
             </p>
           </motion.div>
           <motion.div 
@@ -106,7 +106,7 @@ export default function About() {
             <Heart className="w-10 h-10 text-primary mx-auto mb-4" />
             <h3 className="font-serif text-xl font-bold mb-3 text-foreground">Coaching Familial</h3>
             <p className="text-muted-foreground text-sm leading-relaxed">
-              Explorer les liens familiaux, comprendre les roles de chacun et favoriser une communication plus fluide entre les membres de la famille.
+              Explorer les liens familiaux, comprendre les rôles de chacun et favoriser une communication plus fluide entre les membres de la famille.
             </p>
           </motion.div>
           <motion.div 
@@ -119,7 +119,7 @@ export default function About() {
             <BookOpen className="w-10 h-10 text-primary mx-auto mb-4" />
             <h3 className="font-serif text-xl font-bold mb-3 text-foreground">Tarot (Optionnel)</h3>
             <p className="text-muted-foreground text-sm leading-relaxed">
-              En complement de la numerologie, le tarot peut offrir un eclairage supplementaire sur une situation ou une question specifique si vous le souhaitez.
+              En complément de la numérologie, le tarot peut offrir un éclairage supplémentaire sur une situation ou une question spécifique si vous le souhaitez.
             </p>
           </motion.div>
         </div>
@@ -131,7 +131,7 @@ export default function About() {
           <div className="relative z-10 max-w-3xl mx-auto">
             <h2 className="font-serif text-3xl md:text-4xl font-bold mb-8">Ma Philosophie</h2>
             <p className="text-xl md:text-2xl font-serif italic text-muted-foreground leading-relaxed mb-6">
-              "La numerologie humaniste ne vous dit pas qui vous etes — elle vous aide a comprendre comment vous fonctionnez, pour mieux vivre avec vous-meme et avec les autres."
+              "La numérologie humaniste ne vous dit pas qui vous êtes — elle vous aide à comprendre comment vous fonctionnez, pour mieux vivre avec vous-même et avec les autres."
             </p>
             <p className="text-muted-foreground">— Philippe Niard</p>
           </div>

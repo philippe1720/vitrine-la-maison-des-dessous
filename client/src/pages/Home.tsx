@@ -46,7 +46,7 @@ export default function Home() {
           >
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/10 text-primary mb-8 backdrop-blur-sm">
               <Sparkles className="w-4 h-4" />
-              <span className="text-sm font-medium tracking-wide">Numerologie Humaniste & Coaching Relationnel</span>
+              <span className="text-sm font-medium tracking-wide">Numérologie Humaniste & Coaching Relationnel</span>
             </div>
             
             <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold mb-8 leading-tight">
@@ -54,13 +54,13 @@ export default function Home() {
             </h1>
             
             <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-10 leading-relaxed">
-              Je suis Philippe Niard, coach en relations conjugales et familiales. A travers la numerologie humaniste — une approche qui integre la psychologie — je vous aide a comprendre vos dynamiques relationnelles et a construire des liens plus harmonieux.
+              Je suis Philippe Niard, coach en relations conjugales et familiales. À travers la numérologie humaniste — une approche qui intègre la psychologie — je vous aide à comprendre vos dynamiques relationnelles et à construire des liens plus harmonieux.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Link href="/services">
                 <button data-testid="button-explore-services" className="px-8 py-4 bg-primary text-primary-foreground font-semibold rounded-full hover:bg-primary/90 transition-all shadow-[0_0_20px_rgba(234,179,8,0.3)] hover:shadow-[0_0_30px_rgba(234,179,8,0.5)] transform hover:-translate-y-1">
-                  Decouvrir mes services
+                  Découvrir mes services
                 </button>
               </Link>
               <Link href="/about">
@@ -78,7 +78,7 @@ export default function Home() {
           className="absolute bottom-10 left-1/2 -translate-x-1/2 text-muted-foreground"
         >
           <div className="w-[1px] h-12 bg-gradient-to-b from-transparent via-primary to-transparent mx-auto mb-2" />
-          <span className="text-xs uppercase tracking-widest opacity-60">Defiler</span>
+          <span className="text-xs uppercase tracking-widest opacity-60">Défiler</span>
         </motion.div>
       </section>
       
@@ -99,10 +99,10 @@ export default function Home() {
               
               <div className="space-y-6 text-muted-foreground leading-relaxed">
                 <p>
-                  La numerologie humaniste n'est pas de la voyance : c'est un outil de connaissance de soi ancre dans la psychologie. En analysant la vibration unique de votre date de naissance, nous revelons vos modes de fonctionnement, vos besoins profonds et vos schemas relationnels.
+                  La numérologie humaniste n'est pas de la voyance : c'est un outil de connaissance de soi ancré dans la psychologie. En analysant la vibration unique de votre date de naissance, nous révélons vos modes de fonctionnement, vos besoins profonds et vos schémas relationnels.
                 </p>
                 <p>
-                  Mon approche met l'accent sur les dynamiques conjugales et familiales. Comprendre votre chemin de vie et celui de votre partenaire permet d'eclairer les zones de friction et de decouvrir les leviers d'harmonie dans votre couple et votre famille.
+                  Mon approche met l'accent sur les dynamiques conjugales et familiales. Comprendre votre chemin de vie et celui de votre partenaire permet d'éclairer les zones de friction et de découvrir les leviers d'harmonie dans votre couple et votre famille.
                 </p>
               </div>
               
@@ -141,7 +141,7 @@ export default function Home() {
             <span className="text-primary text-sm uppercase tracking-widest font-semibold">Mes Prestations</span>
             <h2 className="font-serif text-4xl md:text-5xl font-bold mt-3 mb-6">Services d'Accompagnement</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Chaque seance est un espace d'ecoute et de decouverte. A travers la numerologie humaniste et, si vous le souhaitez, le tarot, je vous accompagne vers une meilleure comprehension de vous-meme et de vos relations.
+              Chaque séance est un espace d'écoute et de découverte. À travers la numérologie humaniste et, si vous le souhaitez, le tarot, je vous accompagne vers une meilleure compréhension de vous-même et de vos relations.
             </p>
           </div>
           
@@ -182,7 +182,7 @@ export default function Home() {
         <section className="py-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
-              <h2 className="font-serif text-4xl md:text-5xl font-bold mb-6">Temoignages</h2>
+              <h2 className="font-serif text-4xl md:text-5xl font-bold mb-6">Témoignages</h2>
               <div className="w-20 h-1 bg-primary mx-auto" />
             </div>
             
@@ -199,13 +199,13 @@ export default function Home() {
       <section className="py-24 relative overflow-hidden">
         <div className="absolute inset-0 bg-primary/10" />
         <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
-          <h2 className="font-serif text-4xl md:text-6xl font-bold mb-8">Pret(e) a mieux comprendre vos relations ?</h2>
+          <h2 className="font-serif text-4xl md:text-6xl font-bold mb-8">Prêt(e) à mieux comprendre vos relations ?</h2>
           <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
-            Vos nombres portent les cles de votre epanouissement conjugal et familial. Ensemble, dechiffrons ce que la numerologie humaniste revele sur vos liens.
+            Vos nombres portent les clés de votre épanouissement conjugal et familial. Ensemble, déchiffrons ce que la numérologie humaniste révèle sur vos liens.
           </p>
           <Link href="/contact">
             <button data-testid="button-book-session-cta" className="px-10 py-5 bg-primary text-primary-foreground text-lg font-bold rounded-full hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 hover:scale-105">
-              Reserver votre seance
+              Réserver votre séance
             </button>
           </Link>
         </div>
