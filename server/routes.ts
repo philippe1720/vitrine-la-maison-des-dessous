@@ -191,6 +191,7 @@ export async function registerRoutes(
       }
 
       const serviceDurationMinutes = parseDurationToMinutes(service.duration);
+      const BUFFER_MINUTES = 15;
 
       const existingBookings = await storage.getBookingsByDate(dateStr);
 
@@ -210,7 +211,7 @@ export async function registerRoutes(
           const isBooked = existingBookings.some(b => {
             const bStart = timeToMinutes(b.startTime);
             const bEnd = timeToMinutes(b.endTime);
-            return cursor < bEnd && cursor + serviceDurationMinutes > bStart;
+            return cursor < bEnd + BUFFER_MINUTES && cursor + serviceDurationMinutes > bStart - BUFFER_MINUTES;
           });
 
           if (!isBooked) {
@@ -244,10 +245,11 @@ export async function registerRoutes(
       const existingBookings = await storage.getBookingsByDate(bookingDate);
       const newStart = timeToMinutes(startTime);
       const newEnd = timeToMinutes(endTime);
+      const BUFFER_MINUTES = 15;
       const conflict = existingBookings.some(b => {
         const bStart = timeToMinutes(b.startTime);
         const bEnd = timeToMinutes(b.endTime);
-        return newStart < bEnd && newEnd > bStart;
+        return newStart < bEnd + BUFFER_MINUTES && newEnd > bStart - BUFFER_MINUTES;
       });
 
       if (conflict) {
