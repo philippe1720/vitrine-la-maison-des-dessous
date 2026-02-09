@@ -12,6 +12,7 @@ import Booking from "@/pages/Booking";
 import About from "@/pages/About";
 import Contact from "@/pages/Contact";
 import NotFound from "@/pages/NotFound";
+import CGV from "@/pages/CGV";
 
 function Router() {
   return (
@@ -21,6 +22,7 @@ function Router() {
       <Route path="/booking" component={Booking} />
       <Route path="/about" component={About} />
       <Route path="/contact" component={Contact} />
+      <Route path="/cgv" component={CGV} />
       <Route component={NotFound} />
     </Switch>
   );

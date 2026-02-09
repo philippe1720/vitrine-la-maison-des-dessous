@@ -37,6 +37,7 @@ export default function Footer() {
               <li><Link href="/about" className="hover:text-primary transition-colors">A propos de Philippe</Link></li>
               <li><Link href="/contact" className="hover:text-primary transition-colors">Contact</Link></li>
               <li><Link href="/services" className="hover:text-primary transition-colors">Tarifs</Link></li>
+              <li><Link href="/cgv" className="hover:text-primary transition-colors" data-testid="link-cgv">Conditions Generales de Vente</Link></li>
             </ul>
           </div>
 

@@ -1,6 +1,9 @@
 import type { Express } from "express";
 import type { Server } from "http";
 import { storage } from "./storage";
+import { db } from "./db";
+import { services } from "@shared/schema";
+import { eq } from "drizzle-orm";
 import { api, tarotInputSchema } from "@shared/routes";
 import { z } from "zod";
 import { sendBookingNotification } from "./email";
@@ -329,7 +332,7 @@ async function seedDatabase() {
     await storage.createService({
       title: "Theme Numerologique Complet",
       description: "Decouvrez votre chemin de vie, votre annee personnelle, vos defis et vos potentiels caches. La numerologie humaniste, avec sa dimension psychologique, revele vos mecanismes profonds et vous donne les cles pour mieux vous comprendre.",
-      price: "100 \u20ac",
+      price: "120 \u20ac",
       duration: "75 min",
       category: "numerology",
       imageUrl: "https://images.unsplash.com/photo-1515511856132-758f69165150?auto=format&fit=crop&q=80",
@@ -339,7 +342,7 @@ async function seedDatabase() {
     await storage.createService({
       title: "Numerologie Personnalisee",
       description: "Un accompagnement sur mesure qui explore en profondeur votre profil numerologique. Chemin de vie, annee personnelle et cycles : tous les aspects sont analyses pour vous donner des cles concretes de comprehension et d'evolution.",
-      price: "80 \u20ac",
+      price: "50 \u20ac",
       duration: "60 min",
       category: "numerology",
       imageUrl: "https://images.unsplash.com/photo-1620215984620-8c2900976269?auto=format&fit=crop&q=80",
@@ -349,7 +352,7 @@ async function seedDatabase() {
     await storage.createService({
       title: "Consultation Cartomancie 60 min",
       description: "Une consultation complete de cartomancie pour eclairer une situation specifique, une question ou un choix important. Un outil intuitif au service de votre reflexion et de votre cheminement personnel.",
-      price: "70 \u20ac",
+      price: "50 \u20ac",
       duration: "60 min",
       category: "cartomancy",
       imageUrl: "https://images.unsplash.com/photo-1596701062351-8c2c14d1fdd0?auto=format&fit=crop&q=80",
@@ -359,12 +362,26 @@ async function seedDatabase() {
     await storage.createService({
       title: "Consultation Cartomancie 30 min",
       description: "Une consultation express de cartomancie pour une question precise. Ideal pour un eclairage rapide sur une situation ou un choix a faire.",
-      price: "40 \u20ac",
+      price: "30 \u20ac",
       duration: "30 min",
       category: "cartomancy",
       imageUrl: "https://images.unsplash.com/photo-1596701062351-8c2c14d1fdd0?auto=format&fit=crop&q=80",
       stripePaymentLink: "https://buy.stripe.com/8wM4hCe871MO9lC000",
     });
+  } else {
+    const priceCorrections: Record<string, string> = {
+      "Theme Numerologique Complet": "120 \u20ac",
+      "Numerologie Personnalisee": "50 \u20ac",
+      "Consultation Cartomancie 60 min": "50 \u20ac",
+      "Consultation Cartomancie 30 min": "30 \u20ac",
+    };
+    for (const service of existingServices) {
+      const correctPrice = priceCorrections[service.title];
+      if (correctPrice && service.price !== correctPrice) {
+        await db.update(services).set({ price: correctPrice }).where(eq(services.id, service.id));
+        console.log(`Price corrected: ${service.title} ${service.price} -> ${correctPrice}`);
+      }
+    }
   }
 
   const existingRules = await storage.getAvailabilityRules();
