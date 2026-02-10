@@ -8,6 +8,7 @@ import ServiceCard from "@/components/ServiceCard";
 import TestimonialCard from "@/components/TestimonialCard";
 import LifePathCalculator from "@/components/LifePathCalculator";
 import TarotDrawing from "@/components/TarotDrawing";
+import MonthlyEnergy from "@/components/MonthlyEnergy";
 import { useServices } from "@/hooks/use-services";
 import { useTestimonials } from "@/hooks/use-testimonials";
 import { updateSEO } from "@/lib/seo";
@@ -82,6 +83,9 @@ export default function Home() {
         </motion.div>
       </section>
       
+      {/* Monthly & Daily Energy */}
+      <MonthlyEnergy />
+
       {/* Intro / Calculator Section */}
       <section className="py-24 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
