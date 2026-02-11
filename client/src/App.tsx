@@ -13,6 +13,7 @@ import About from "@/pages/About";
 import Contact from "@/pages/Contact";
 import NotFound from "@/pages/NotFound";
 import CGV from "@/pages/CGV";
+import AdminExport from "@/pages/AdminExport";
 
 function Router() {
   return (
@@ -23,6 +24,7 @@ function Router() {
       <Route path="/about" component={About} />
       <Route path="/contact" component={Contact} />
       <Route path="/cgv" component={CGV} />
+      <Route path="/admin-export-emails" component={AdminExport} />
       <Route component={NotFound} />
     </Switch>
   );

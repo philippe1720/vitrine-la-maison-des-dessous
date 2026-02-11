@@ -285,6 +285,39 @@ export async function registerRoutes(
     }
   });
 
+  app.get("/api/admin/export-emails", async (_req, res) => {
+    try {
+      const results = await db.execute(`
+        SELECT DISTINCT ON (email) email, name, source, created_at FROM (
+          SELECT email, NULL as name, 'Cartomancie' as source, created_at FROM tarot_readings
+          UNION ALL
+          SELECT email, name, 'Contact' as source, created_at FROM inquiries
+          UNION ALL
+          SELECT client_email as email, client_name as name, 'Réservation' as source, created_at FROM bookings
+        ) all_emails
+        ORDER BY email, created_at ASC
+      `);
+
+      const rows = results.rows as Array<{ email: string; name: string | null; source: string; created_at: string }>;
+
+      let csv = "\uFEFFEmail,Nom,Source,Date d'inscription\n";
+      for (const row of rows) {
+        const email = (row.email || "").replace(/"/g, '""');
+        const name = (row.name || "").replace(/"/g, '""');
+        const source = row.source || "";
+        const date = row.created_at ? new Date(row.created_at).toLocaleDateString("fr-FR") : "";
+        csv += `"${email}","${name}","${source}","${date}"\n`;
+      }
+
+      res.setHeader("Content-Type", "text/csv; charset=utf-8");
+      res.setHeader("Content-Disposition", "attachment; filename=clients-les-portes-du-temps-888.csv");
+      res.send(csv);
+    } catch (err) {
+      console.error("Error exporting emails:", err);
+      res.status(500).json({ message: "Erreur lors de l'export" });
+    }
+  });
+
   await seedDatabase();
 
   return httpServer;
