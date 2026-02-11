@@ -282,49 +282,83 @@ export default function TarotDrawing() {
               >
                 <div className="bg-white/5 border border-white/10 rounded-2xl p-6 md:p-8 mb-6">
                   <h3 className="font-serif text-xl font-bold mb-4 text-primary" data-testid="text-interpretation-heading">Interprétation de votre tirage</h3>
-                  {result.cards.map((card, i) => (
-                    <div key={i} className="mb-4 last:mb-0" data-testid={`text-card-meaning-${i}`}>
-                      <p className="text-sm font-semibold text-foreground mb-1">
-                        {POSITION_LABELS[i]} — {card.name}
-                      </p>
-                      <p className="text-muted-foreground text-sm leading-relaxed">
-                        {card.meaning}
-                      </p>
-                    </div>
-                  ))}
+                  {result.cards.map((card, i) => {
+                    const fullText = result.interpretation;
+                    const posLabel = ["Le Passé / La Situation", "Le Présent / Le Défi", "L'Avenir / Le Conseil"][i];
+                    const sectionStart = fullText.indexOf(`${posLabel} — ${card.name}`);
+                    let cardInterpretation = card.meaning;
+                    if (sectionStart !== -1) {
+                      const afterHeader = fullText.substring(sectionStart);
+                      const introMatch = afterHeader.match(/\n\n(Cette (?:première|deuxième|troisième) carte[^\n]+)\n\n/);
+                      const intro = introMatch ? introMatch[1] : "";
+                      cardInterpretation = intro ? `${intro}\n\n${card.meaning}` : card.meaning;
+                    }
+                    return (
+                      <div key={i} className="mb-6 last:mb-0" data-testid={`text-card-meaning-${i}`}>
+                        <p className="text-sm font-semibold text-primary/80 mb-1 uppercase tracking-wider">
+                          {POSITION_LABELS[i]}
+                        </p>
+                        <p className="text-sm font-bold text-foreground mb-2">
+                          {card.name}
+                        </p>
+                        {cardInterpretation.split("\n\n").map((paragraph, pi) => (
+                          <p key={pi} className="text-muted-foreground text-sm leading-relaxed mb-2 last:mb-0">
+                            {paragraph}
+                          </p>
+                        ))}
+                      </div>
+                    );
+                  })}
 
                   <div className="mt-6 pt-6 border-t border-white/10">
-                    <p className="text-sm font-semibold text-foreground mb-2" data-testid="text-synthesis-label">Synthèse</p>
-                    <p className="text-muted-foreground text-sm leading-relaxed" data-testid="text-tarot-synthesis">
-                      {result.interpretation.split("Synthèse : ")[1] || result.interpretation}
-                    </p>
+                    <p className="text-sm font-semibold text-primary/80 mb-3 uppercase tracking-wider" data-testid="text-synthesis-label">Synthèse de votre tirage</p>
+                    {(() => {
+                      const parts = result.interpretation.split("Synthèse de votre tirage");
+                      const afterSynthesis = parts[1] || "";
+                      const ctaSplit = afterSynthesis.split("Ce tirage vous donne un premier éclairage");
+                      const synthesisText = ctaSplit[0]?.replace(/^[\s\n-]+/, "").trim() || "";
+                      const ctaText = ctaSplit[1] ? "Ce tirage vous donne un premier éclairage" + ctaSplit[1].replace(/^[\s\n-]+/, "") : "";
+                      return (
+                        <>
+                          <p className="text-muted-foreground text-sm leading-relaxed mb-4" data-testid="text-tarot-synthesis">
+                            {synthesisText}
+                          </p>
+                          {ctaText && (
+                            <p className="text-foreground/80 text-sm leading-relaxed italic" data-testid="text-tarot-cta-message">
+                              {ctaText}
+                            </p>
+                          )}
+                        </>
+                      );
+                    })()}
                   </div>
                 </div>
 
-                {result.showConsultationLink && (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.5 }}
-                    className="bg-primary/10 border border-primary/30 rounded-2xl p-6 text-center mb-6"
-                    data-testid="section-consultation-link"
-                  >
-                    <Sparkles className="w-8 h-8 text-primary mx-auto mb-3" />
-                    <h4 className="font-serif text-lg font-bold mb-2" data-testid="text-consultation-heading">Envie d'aller plus loin ?</h4>
-                    <p className="text-muted-foreground text-sm mb-4" data-testid="text-consultation-message">
-                      Vous avez réalisé {result.readingCount} tirages. Pour une interprétation approfondie et personnalisée, réservez une consultation privée avec Philippe.
-                    </p>
-                    <Link href="/contact">
-                      <Button
-                        data-testid="button-book-consultation"
-                        className="rounded-full"
-                      >
-                        Réserver une consultation privée
-                        <ArrowRight className="w-4 h-4 ml-2" />
-                      </Button>
-                    </Link>
-                  </motion.div>
-                )}
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.5 }}
+                  className="bg-primary/10 border border-primary/30 rounded-2xl p-6 text-center mb-6"
+                  data-testid="section-consultation-link"
+                >
+                  <Sparkles className="w-8 h-8 text-primary mx-auto mb-3" />
+                  <h4 className="font-serif text-lg font-bold mb-2" data-testid="text-consultation-heading">Envie d'aller plus loin ?</h4>
+                  <p className="text-muted-foreground text-sm mb-2" data-testid="text-consultation-message">
+                    Ce tirage gratuit vous offre un premier aperçu. Pour une interprétation approfondie, croisant cartomancie et numérologie, Philippe Niard vous propose un accompagnement personnalisé et bienveillant.
+                  </p>
+                  <p className="text-muted-foreground text-xs mb-4">
+                    Chaque situation est unique — une consultation privée vous apportera des réponses précises, adaptées à votre histoire et à vos besoins.
+                  </p>
+                  <Link href="/booking">
+                    <Button
+                      data-testid="button-book-consultation"
+                      className="rounded-full"
+                    >
+                      Réserver ma consultation privée
+                      <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </Link>
+                </motion.div>
 
                 <div className="text-center">
                   <p className="text-muted-foreground text-xs mb-4" data-testid="text-reading-count">

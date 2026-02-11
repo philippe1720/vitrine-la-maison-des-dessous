@@ -9,28 +9,138 @@ import { z } from "zod";
 import { sendBookingNotification } from "./email";
 
 const TAROT_CARDS = [
-  { name: "Le Bateleur", image: "magician", upright: "Nouveau départ, initiative, créativité et potentiel. Vous avez toutes les ressources en main.", reversed: "Manque de confiance, hésitation, potentiel non exploité. Il est temps d'oser." },
-  { name: "La Papesse", image: "high_priestess", upright: "Intuition, sagesse intérieure et patience. Écoutez votre voix profonde.", reversed: "Secrets cachés, déconnexion de soi. Prenez le temps de vous retrouver." },
-  { name: "L'Impératrice", image: "empress", upright: "Abondance, fertilité émotionnelle et épanouissement dans les liens. L'amour est présent.", reversed: "Dépendance affective, étouffement dans la relation. Retrouvez votre autonomie." },
-  { name: "L'Empereur", image: "emperor", upright: "Stabilité, autorité bienveillante et structure. Vos bases relationnelles sont solides.", reversed: "Rigidité, contrôle excessif. Apprenez à lâcher prise dans vos relations." },
-  { name: "Le Pape", image: "hierophant", upright: "Guidance, transmission et valeurs partagées. Un mentor ou un guide peut vous éclairer.", reversed: "Remise en question des conventions. Trouvez votre propre chemin." },
-  { name: "L'Amoureux", image: "lovers", upright: "Choix du cœur, union et harmonie. Une décision importante en matière de relation se présente.", reversed: "Conflit intérieur, indécision amoureuse. Clarifiez vos désirs profonds." },
-  { name: "Le Chariot", image: "chariot", upright: "Détermination, avancée et victoire sur les obstacles relationnels. Foncez avec confiance.", reversed: "Dispersion, manque de direction. Recentrez vos énergies sur l'essentiel." },
-  { name: "La Justice", image: "justice", upright: "Équilibre, équité et vérité dans vos relations. La clarté s'installe.", reversed: "Déséquilibre, injustice ressentie. Retrouvez l'harmonie par le dialogue." },
-  { name: "L'Hermite", image: "hermit", upright: "Introspection, solitude choisie et sagesse. Prenez du recul pour mieux avancer.", reversed: "Isolement subi, repli sur soi. Reconnectez-vous à vos proches." },
-  { name: "La Roue de Fortune", image: "wheel", upright: "Changement positif, cycle nouveau et opportunité. La chance tourne en votre faveur.", reversed: "Résistance au changement, stagnation. Acceptez les transformations nécessaires." },
-  { name: "La Force", image: "strength", upright: "Courage intérieur, maîtrise de soi et douceur. Votre force réside dans la bienveillance.", reversed: "Doute de soi, faiblesse passagère. Reconnectez-vous à votre puissance intérieure." },
-  { name: "Le Pendu", image: "hanged_man", upright: "Lâcher-prise, nouveau regard et sacrifice constructif. Changez de perspective.", reversed: "Blocage, sacrifice inutile. Arrêtez de vous oublier pour les autres." },
-  { name: "L'Arcane Sans Nom", image: "death", upright: "Transformation profonde, fin d'un cycle et renaissance. Un renouveau s'annonce.", reversed: "Résistance à la transformation. Ce qui doit finir doit finir pour renaître." },
-  { name: "Tempérance", image: "temperance", upright: "Équilibre, patience et harmonie. La modération apporte la paix dans vos relations.", reversed: "Excès, impatience, déséquilibre. Retrouvez la mesure et la sérénité." },
-  { name: "Le Diable", image: "devil", upright: "Passions, attachements et tentations. Prenez conscience de ce qui vous enchaîne.", reversed: "Libération, prise de conscience. Vous vous libérez de schémas toxiques." },
-  { name: "La Maison Dieu", image: "tower", upright: "Bouleversement, révélation et reconstruction. Ce choc est nécessaire pour avancer.", reversed: "Peur du changement, crise évitée de justesse. Anticipez les transformations." },
-  { name: "L'Étoile", image: "star", upright: "Espoir, inspiration et sérénité. Un avenir lumineux se dessine pour vos relations.", reversed: "Découragement passager, perte de foi. Gardez confiance, la lumière revient." },
-  { name: "La Lune", image: "moon", upright: "Émotions profondes, intuition et monde intérieur. Explorez vos sentiments cachés.", reversed: "Confusion, illusions et peurs. Distinguez le vrai du faux dans vos relations." },
-  { name: "Le Soleil", image: "sun", upright: "Joie, réussite et bonheur partagé. Vos relations s'illuminent et s'épanouissent.", reversed: "Joie masquée, optimisme excessif. Restez ancré(e) dans la réalité." },
-  { name: "Le Jugement", image: "judgement", upright: "Renouveau, appel intérieur et pardon. Un nouveau chapitre relationnel s'ouvre.", reversed: "Difficulté à pardonner, regrets. Libérez-vous du poids du passé." },
-  { name: "Le Monde", image: "world", upright: "Accomplissement, plénitude et aboutissement. Vos efforts relationnels portent leurs fruits.", reversed: "Inachèvement, objectif non atteint. Persévérez, vous y êtes presque." },
-  { name: "Le Mat", image: "fool", upright: "Liberté, aventure et nouveau départ sans attache. Lancez-vous avec confiance.", reversed: "Imprudence, manque de réflexion. Mesurez les conséquences avant d'agir." },
+  {
+    name: "Le Bateleur",
+    image: "magician",
+    upright: "Le Bateleur vous invite à prendre conscience de toutes les ressources que vous portez en vous. En matière de relations, cette carte révèle que vous avez la capacité d'initier un changement positif. Vous possédez l'intelligence émotionnelle et la créativité nécessaires pour transformer votre vie affective. C'est le moment d'oser exprimer ce que vous ressentez vraiment, car votre parole a un pouvoir de guérison dans vos liens.",
+    reversed: "Le Bateleur inversé met en lumière un potentiel affectif que vous n'exploitez pas encore pleinement. Peut-être doutez-vous de votre capacité à être aimé(e) ou à aimer de la bonne manière. Cette hésitation est naturelle, mais elle vous empêche d'avancer vers la relation que vous méritez. Accordez-vous le droit de vous affirmer dans vos sentiments — votre authenticité est votre plus grande force."
+  },
+  {
+    name: "La Papesse",
+    image: "high_priestess",
+    upright: "La Papesse vous murmure de faire confiance à votre intuition profonde. Dans vos relations, vous savez instinctivement ce qui est juste pour vous — même si votre mental essaie parfois de vous convaincre du contraire. Cette carte vous encourage à écouter cette petite voix intérieure qui connaît la vérité de votre cœur. La patience et la sagesse sont vos alliées : les réponses que vous cherchez sont déjà en vous.",
+    reversed: "La Papesse inversée révèle que vous êtes peut-être coupé(e) de votre intuition en ce moment. Des non-dits ou des secrets pèsent sur vos relations et créent une distance émotionnelle. Il est important de vous reconnecter à vous-même avant de chercher des réponses à l'extérieur. Prenez le temps de la solitude bienveillante pour retrouver votre voix intérieure — elle vous guidera vers plus de clarté dans vos liens."
+  },
+  {
+    name: "L'Impératrice",
+    image: "empress",
+    upright: "L'Impératrice est la carte de l'amour épanoui et de la générosité du cœur. Elle indique que vous êtes dans une période fertile émotionnellement, où vos relations peuvent s'approfondir et se nourrir mutuellement. Vous avez la capacité de créer un espace chaleureux et sécurisant pour ceux que vous aimez. Laissez votre tendresse naturelle s'exprimer — elle est un cadeau précieux pour votre entourage.",
+    reversed: "L'Impératrice inversée met en lumière un déséquilibre dans le donner et le recevoir au sein de vos relations. Peut-être donnez-vous trop de vous-même au point de vous oublier, ou peut-être avez-vous besoin de retrouver votre autonomie affective. Cette carte vous rappelle qu'aimer l'autre commence par s'aimer soi-même. Prenez soin de vos propres besoins émotionnels — c'est la base d'une relation saine."
+  },
+  {
+    name: "L'Empereur",
+    image: "emperor",
+    upright: "L'Empereur représente la stabilité et la solidité dans vos fondations relationnelles. Cette carte vous confirme que vous avez la capacité de construire des liens durables, basés sur la confiance et le respect mutuel. Votre sens de la responsabilité et votre fiabilité sont des qualités précieuses que vos proches reconnaissent. Continuez à incarner cette force tranquille — elle inspire la sécurité chez ceux qui vous entourent.",
+    reversed: "L'Empereur inversé suggère une tendance au contrôle ou à la rigidité dans vos relations. Peut-être essayez-vous de tout maîtriser par peur de la vulnérabilité. Cette carte vous invite à relâcher la pression et à accepter que les relations vivantes sont faites de souplesse et d'imprévu. Apprendre à lâcher prise ne signifie pas perdre le contrôle — c'est ouvrir la porte à une connexion plus authentique."
+  },
+  {
+    name: "Le Pape",
+    image: "hierophant",
+    upright: "Le Pape symbolise la transmission et les valeurs partagées. Dans vos relations, cette carte indique que vous avez besoin de sens et de profondeur. Vous recherchez des liens qui dépassent la surface, fondés sur des valeurs communes et un respect mutuel. Un guide, un conseil avisé ou une parole bienveillante peut éclairer votre chemin. Restez ouvert(e) aux enseignements que vos relations vous apportent — chaque rencontre est un miroir.",
+    reversed: "Le Pape inversé vous invite à questionner les schémas relationnels hérités de votre éducation ou de votre passé. Certaines croyances sur l'amour ou la famille ne vous correspondent peut-être plus. C'est le moment de vous libérer des attentes des autres pour construire vos propres règles du jeu en amour. Votre chemin est unique — faites-vous confiance pour le tracer."
+  },
+  {
+    name: "L'Amoureux",
+    image: "lovers",
+    upright: "L'Amoureux est la carte par excellence des choix du cœur. Elle indique qu'un moment décisif se présente dans votre vie sentimentale. Que ce soit un choix entre deux personnes, deux chemins de vie, ou simplement le choix de s'engager plus profondément, cette carte vous confirme que votre cœur connaît déjà la réponse. Faites confiance à vos sentiments — l'harmonie naît lorsqu'on écoute la voix de l'amour.",
+    reversed: "L'Amoureux inversé révèle un conflit intérieur en matière de sentiments. Vous êtes peut-être tiraillé(e) entre raison et passion, entre sécurité et désir. Cette indécision crée une souffrance silencieuse. La carte vous encourage à clarifier vos véritables désirs sans culpabilité. Chaque choix, même difficile, vous rapproche de votre vérité. Accordez-vous le droit de choisir ce qui vous rend vraiment heureux(se)."
+  },
+  {
+    name: "Le Chariot",
+    image: "chariot",
+    upright: "Le Chariot annonce une avancée déterminante dans votre vie relationnelle. Vous avez traversé des épreuves et votre persévérance porte enfin ses fruits. Cette carte vous encourage à avancer avec confiance vers vos objectifs sentimentaux. Les obstacles que vous avez surmontés vous ont rendu(e) plus fort(e) et plus clair(e) sur ce que vous voulez. Gardez le cap — la victoire du cœur est à portée de main.",
+    reversed: "Le Chariot inversé indique une dispersion de vos énergies émotionnelles. Vous courez peut-être dans plusieurs directions à la fois sans avancer véritablement. Cette carte vous invite à faire le point sur vos priorités affectives et à recentrer votre attention sur ce qui compte vraiment. Parfois, ralentir n'est pas reculer — c'est se donner la chance de mieux choisir sa direction."
+  },
+  {
+    name: "La Justice",
+    image: "justice",
+    upright: "La Justice apporte la clarté et l'équilibre dans vos relations. Cette carte indique que la vérité est en train de se faire jour dans votre vie sentimentale. Les déséquilibres passés se rééquilibrent naturellement. Vous êtes invité(e) à agir avec honnêteté et droiture dans vos échanges — la sincérité, même quand elle est difficile, est le fondement de relations durables et respectueuses.",
+    reversed: "La Justice inversée pointe vers un déséquilibre ou un sentiment d'injustice dans vos relations. Vous avez peut-être l'impression de donner plus que ce que vous recevez, ou que la situation n'est pas équitable. Cette carte vous encourage à exprimer vos besoins avec calme et assertivité. Rétablir l'équilibre commence par reconnaître votre propre valeur et la communiquer à l'autre."
+  },
+  {
+    name: "L'Hermite",
+    image: "hermit",
+    upright: "L'Hermite vous invite à un temps de réflexion bénéfique. Avant de chercher les réponses chez l'autre, tournez-vous vers vous-même. Cette période d'introspection est précieuse pour comprendre vos véritables besoins affectifs. La solitude choisie n'est pas un vide — c'est un espace fertile où vous pouvez vous reconnecter à votre essence. De cette clarté intérieure naîtront des relations plus authentiques.",
+    reversed: "L'Hermite inversé révèle un isolement qui vous pèse. Vous vous êtes peut-être replié(e) sur vous-même par protection, mais cette solitude prolongée nourrit la tristesse plutôt que la sagesse. Il est temps de tendre la main vers les autres, d'accepter l'aide et la chaleur humaine. Vous n'avez pas à traverser cette période seul(e) — ouvrir votre cœur est un acte de courage, pas de faiblesse."
+  },
+  {
+    name: "La Roue de Fortune",
+    image: "wheel",
+    upright: "La Roue de Fortune annonce un tournant positif dans votre vie sentimentale. Les cycles changent, et une nouvelle phase plus lumineuse s'amorce. Cette carte vous rassure : même si vous avez traversé des moments difficiles, la roue tourne toujours. Restez ouvert(e) aux opportunités qui se présentent — une rencontre, un renouveau dans votre couple, ou une réconciliation inattendue peut transformer votre quotidien.",
+    reversed: "La Roue de Fortune inversée indique une résistance au changement qui vous maintient dans une situation insatisfaisante. Vous avez peut-être peur de l'inconnu ou du risque que représente un changement dans vos relations. Pourtant, la stagnation est plus douloureuse que le mouvement. Acceptez que certaines choses doivent évoluer pour que de nouvelles possibilités puissent émerger dans votre vie affective."
+  },
+  {
+    name: "La Force",
+    image: "strength",
+    upright: "La Force vous rappelle que le véritable courage en amour réside dans la douceur et la patience. Vous avez en vous une puissance intérieure qui vous permet de traverser les tempêtes relationnelles avec grâce. Cette carte vous encourage à répondre aux conflits par la compréhension plutôt que par la confrontation. Votre bienveillance naturelle est votre plus grande arme — elle apaise et guérit les blessures du cœur.",
+    reversed: "La Force inversée met en lumière un moment de doute et de vulnérabilité. Vous vous sentez peut-être épuisé(e) émotionnellement, comme si vous n'aviez plus la force de vous battre pour vos relations. C'est un signal important : il est temps de prendre soin de vous. Retrouvez votre puissance intérieure en vous accordant du repos et de la compassion. Vous êtes plus fort(e) que vous ne le pensez."
+  },
+  {
+    name: "Le Pendu",
+    image: "hanged_man",
+    upright: "Le Pendu vous invite à changer radicalement de perspective sur votre situation sentimentale. Ce qui vous semble un blocage est en réalité une pause nécessaire pour voir les choses autrement. Parfois, c'est en cessant de se battre contre une situation qu'on trouve la solution. Acceptez ce temps de suspension — il prépare une transformation profonde dans votre manière d'aimer et d'être aimé(e).",
+    reversed: "Le Pendu inversé révèle un sacrifice émotionnel que vous faites depuis trop longtemps. Vous vous oubliez peut-être au profit de l'autre, en mettant systématiquement vos besoins au second plan. Cette carte est un rappel bienveillant mais ferme : arrêtez de vous sacrifier. Votre bonheur compte autant que celui des autres. Remettre vos besoins au centre n'est pas de l'égoïsme — c'est de la survie émotionnelle."
+  },
+  {
+    name: "L'Arcane Sans Nom",
+    image: "death",
+    upright: "L'Arcane Sans Nom annonce une transformation profonde — non pas une fin, mais une renaissance. Un ancien schéma relationnel touche à sa fin pour laisser place à quelque chose de plus authentique. Ce passage peut être inconfortable, mais il est nécessaire pour votre évolution. Faites confiance au processus : de cette chrysalide émergera une version plus libre et plus épanouie de vous-même dans vos relations.",
+    reversed: "L'Arcane Sans Nom inversé indique une résistance à laisser partir ce qui ne vous sert plus. Vous vous accrochez peut-être à une relation, un souvenir ou un espoir qui vous empêche d'avancer. Cette carte vous encourage avec douceur à accepter la fin d'un cycle. Ce n'est pas un échec — c'est un acte de sagesse. En libérant le passé, vous ouvrez vos bras à un avenir affectif plus lumineux."
+  },
+  {
+    name: "Tempérance",
+    image: "temperance",
+    upright: "Tempérance apporte un message d'harmonie et de patience dans vos relations. Cette carte vous invite à trouver le juste milieu entre donner et recevoir, entre passion et raison. L'équilibre émotionnel que vous cultivez en ce moment rayonne autour de vous et apaise vos proches. Continuez sur cette voie de modération et de bienveillance — la paix intérieure est le plus beau cadeau que vous puissiez offrir à vos relations.",
+    reversed: "Tempérance inversée signale un excès ou un déséquilibre dans vos relations. Peut-être vivez-vous tout avec trop d'intensité, ou au contraire, vous retenez trop vos émotions. Cette carte vous invite à retrouver la mesure. Les relations les plus belles sont celles où chacun peut exprimer ses émotions sans débordement ni censure. Cherchez ce point d'équilibre — il existe, et il vous apportera la sérénité."
+  },
+  {
+    name: "Le Diable",
+    image: "devil",
+    upright: "Le Diable met en lumière les passions et les attachements qui influencent vos relations. Cette carte n'est pas négative en soi — elle vous invite simplement à prendre conscience des schémas répétitifs ou des dépendances qui limitent votre liberté affective. Quels sont les liens qui vous élèvent, et lesquels vous enchaînent ? Cette prise de conscience est le premier pas vers une relation plus saine et plus libre.",
+    reversed: "Le Diable inversé est une carte de libération. Vous êtes en train de vous affranchir de schémas toxiques, de dépendances affectives ou de relations qui ne vous respectent pas. C'est un moment de grande force intérieure. Félicitez-vous de ce courage — se libérer de ce qui nous fait du mal demande une immense bravoure. Vous êtes sur le chemin d'une vie relationnelle plus authentique et respectueuse de qui vous êtes."
+  },
+  {
+    name: "La Maison Dieu",
+    image: "tower",
+    upright: "La Maison Dieu annonce un bouleversement qui, bien que déstabilisant, est profondément libérateur. Une vérité éclate, une situation se clarifie brutalement. Même si ce moment peut être douloureux, il vous libère d'illusions qui vous empêchaient d'avancer. C'est sur les ruines de l'ancien que se construit le nouveau. Faites-vous confiance : vous avez la force de reconstruire quelque chose de plus solide et de plus vrai.",
+    reversed: "La Maison Dieu inversée suggère que vous pressentez un changement majeur mais que vous essayez de l'éviter. La peur de la confrontation ou de la vérité vous pousse à maintenir un statu quo qui ne vous convient plus. Cette carte vous rappelle qu'un choc évité n'est que reporté. Mieux vaut affronter la réalité avec courage maintenant que de la subir plus tard. Vous méritez des relations fondées sur la vérité."
+  },
+  {
+    name: "L'Étoile",
+    image: "star",
+    upright: "L'Étoile est un magnifique présage pour votre vie sentimentale. Elle annonce une période de sérénité, d'espoir renouvelé et d'ouverture du cœur. Après les épreuves traversées, une lumière douce et durable éclaire votre chemin. Vos relations se nourrissent de cette énergie apaisante que vous dégagez. Laissez-vous porter par cette vague positive — l'amour, sous toutes ses formes, se rapproche de vous.",
+    reversed: "L'Étoile inversée révèle un découragement passager en matière de sentiments. Vous avez peut-être perdu foi en l'amour ou en votre capacité à vivre des relations épanouissantes. Cette carte vous dit avec tendresse : ne perdez pas espoir. Les étoiles ne disparaissent pas — elles se cachent parfois derrière les nuages. Votre lumière intérieure brille toujours, même quand vous ne la voyez plus. Elle reviendra éclairer votre chemin."
+  },
+  {
+    name: "La Lune",
+    image: "moon",
+    upright: "La Lune vous invite à explorer le monde riche et complexe de vos émotions profondes. En matière de sentiments, cette carte révèle qu'il y a des courants souterrains que vous n'avez pas encore explorés. Vos rêves, vos intuitions et vos ressentis non-dits contiennent des clés précieuses pour comprendre vos relations. Accordez-vous la permission de ressentir pleinement — vos émotions sont des messagères, pas des ennemies.",
+    reversed: "La Lune inversée indique une période de confusion sentimentale où illusions et réalité se mélangent. Vous avez peut-être du mal à distinguer ce que vous ressentez vraiment de ce que vous aimeriez ressentir. Des peurs inconscientes peuvent influencer vos choix relationnels. Cette carte vous encourage à chercher la clarté avec bienveillance envers vous-même. La vérité, même quand elle est inconfortable, est toujours libératrice."
+  },
+  {
+    name: "Le Soleil",
+    image: "sun",
+    upright: "Le Soleil illumine votre tirage d'une énergie magnifique de joie et d'épanouissement. En matière de relations, cette carte annonce une période de bonheur partagé, de complicité retrouvée et de chaleur humaine. Vos liens se renforcent dans la lumière de l'authenticité et de la joie simple d'être ensemble. Profitez pleinement de cette belle énergie — vous la méritez. Laissez rayonner votre bonheur autour de vous.",
+    reversed: "Le Soleil inversé suggère que votre joie est voilée par des inquiétudes ou un optimisme de façade. Derrière le sourire, quelque chose vous préoccupe dans vos relations. Cette carte vous invite à être honnête avec vous-même sur ce que vous ressentez vraiment. La vraie joie ne se force pas — elle naît de l'acceptation de qui vous êtes, avec vos forces et vos fragilités. Autorisez-vous à être vulnérable."
+  },
+  {
+    name: "Le Jugement",
+    image: "judgement",
+    upright: "Le Jugement annonce un renouveau profond dans votre vie sentimentale. C'est l'heure du bilan, du pardon et de la renaissance. Un appel intérieur vous pousse à vous libérer des rancœurs et des regrets pour ouvrir un nouveau chapitre. Que ce soit une réconciliation, un pardon accordé ou reçu, ou un nouveau départ — cette carte confirme que vous êtes prêt(e) à écrire une nouvelle page de votre histoire d'amour.",
+    reversed: "Le Jugement inversé révèle une difficulté à tourner la page et à pardonner — que ce soit aux autres ou à vous-même. Des regrets et des blessures non cicatrisées vous retiennent dans le passé. Cette carte vous invite avec compassion à vous libérer de ce poids. Le pardon n'est pas oublier — c'est choisir de ne plus porter la douleur. Vous méritez cette liberté intérieure."
+  },
+  {
+    name: "Le Monde",
+    image: "world",
+    upright: "Le Monde est la carte de l'accomplissement et de la plénitude. Dans vos relations, elle indique que vous approchez d'un aboutissement, d'un cycle qui se complète avec grâce. Vos efforts pour construire des liens authentiques portent leurs fruits. Cette carte célèbre votre parcours et vous confirme que vous êtes sur le bon chemin. Savourez ce sentiment de complétude — vous avez travaillé dur pour en arriver là.",
+    reversed: "Le Monde inversé indique un sentiment d'inachèvement dans votre vie sentimentale. Vous sentez peut-être qu'il manque quelque chose pour être pleinement épanoui(e) dans vos relations. Cette carte vous encourage à ne pas abandonner si près du but. Les derniers pas sont souvent les plus difficiles, mais aussi les plus transformateurs. Persévérez avec patience — la plénitude que vous recherchez est à votre portée."
+  },
+  {
+    name: "Le Mat",
+    image: "fool",
+    upright: "Le Mat vous invite à un saut de foi en matière de sentiments. C'est la carte du nouveau départ, de l'aventure et de la spontanéité. Osez sortir de votre zone de confort relationnelle et laissez-vous surprendre par la vie. Que ce soit une nouvelle rencontre, une déclaration d'amour ou un changement radical — cette carte vous dit que le moment est venu d'oser. L'amour récompense les cœurs audacieux.",
+    reversed: "Le Mat inversé met en garde contre une impulsivité en matière de sentiments. Vous êtes peut-être tenté(e) d'agir sur un coup de tête sans mesurer les conséquences pour vous et pour les autres. Cette carte vous invite à garder votre enthousiasme tout en cultivant la réflexion. L'audace est belle quand elle est accompagnée de conscience. Prenez le temps de réfléchir avant de faire un pas décisif dans vos relations."
+  },
 ];
 
 function drawThreeCards() {
@@ -47,27 +157,87 @@ function drawThreeCards() {
   });
 }
 
+function detectTheme(question: string): string {
+  const q = question.toLowerCase();
+  if (q.includes("couple") || q.includes("mari") || q.includes("femme") || q.includes("conjoint") || q.includes("partenaire") || q.includes("amour") || q.includes("relation") || q.includes("amoure") || q.includes("sentiment") || q.includes("cœur") || q.includes("coeur"))
+    return "sentimental";
+  if (q.includes("famille") || q.includes("enfant") || q.includes("parent") || q.includes("frère") || q.includes("sœur") || q.includes("mère") || q.includes("père"))
+    return "familial";
+  if (q.includes("travail") || q.includes("professi") || q.includes("carrière") || q.includes("emploi") || q.includes("collègue"))
+    return "professionnel";
+  if (q.includes("sépar") || q.includes("rupture") || q.includes("divorc") || q.includes("quitt"))
+    return "rupture";
+  if (q.includes("confiance") || q.includes("estime") || q.includes("doute") || q.includes("peur"))
+    return "confiance";
+  return "sentimental";
+}
+
 function generateInterpretation(question: string, cards: { name: string; meaning: string; reversed: boolean }[]) {
   const positions = ["Le Passé / La Situation", "Le Présent / Le Défi", "L'Avenir / Le Conseil"];
+  const theme = detectTheme(question);
   let interpretation = `Votre question : "${question}"\n\n`;
-  
+
+  const positionIntros = [
+    "Cette première carte éclaire ce qui a construit votre situation actuelle — les fondations émotionnelles sur lesquelles vous vous tenez aujourd'hui.\n\n",
+    "Cette deuxième carte révèle l'énergie qui traverse votre vie en ce moment — le défi ou l'opportunité qui se présente à vous.\n\n",
+    "Cette troisième carte vous offre une direction, un conseil pour avancer avec sagesse et confiance vers l'avenir.\n\n"
+  ];
+
   cards.forEach((card, i) => {
-    interpretation += `${positions[i]} — ${card.name}\n${card.meaning}\n\n`;
+    interpretation += `${positions[i]} — ${card.name}\n`;
+    interpretation += positionIntros[i];
+    interpretation += `${card.meaning}\n\n`;
   });
-  
-  interpretation += "Synthèse : ";
-  
+
+  interpretation += "---\n\n";
+  interpretation += "Synthèse de votre tirage\n\n";
+
   const reversedCount = cards.filter(c => c.reversed).length;
+
   if (reversedCount === 0) {
-    interpretation += "Les trois cartes sont à l'endroit, ce qui indique une énergie globalement positive et fluide. Votre situation évolue dans le bon sens. Continuez sur cette lancée et restez à l'écoute de votre intuition pour nourrir vos relations.";
+    interpretation += "Les trois cartes sont à l'endroit, ce qui est un signe très encourageant. L'énergie qui circule dans votre vie est globalement positive et harmonieuse. ";
+    if (theme === "sentimental") {
+      interpretation += "Sur le plan sentimental, ce tirage confirme que vous êtes dans un mouvement juste. Vos sentiments sont clairs, votre cœur est ouvert, et les conditions sont réunies pour que l'amour se renforce ou se manifeste dans votre vie. Faites confiance à cette belle dynamique — vous méritez pleinement le bonheur qui se dessine.";
+    } else if (theme === "rupture") {
+      interpretation += "Même si vous traversez une période difficile, ce tirage montre que les énergies sont alignées pour une guérison et un renouveau. La douleur que vous ressentez est légitime, mais elle n'est pas une fin — c'est le terreau d'une nouvelle version de vous-même, plus forte et plus libre.";
+    } else if (theme === "familial") {
+      interpretation += "Votre vie familiale bénéficie d'une énergie positive. Les liens qui vous unissent à vos proches sont nourris par de bonnes intentions et une envie sincère d'harmonie. Continuez à cultiver cette communication ouverte et bienveillante — elle est votre plus grande richesse.";
+    } else {
+      interpretation += "Votre situation évolue dans le bon sens. Les trois cartes à l'endroit confirment que vous êtes sur la bonne voie. Continuez à écouter votre intuition et à agir avec authenticité dans toutes vos relations.";
+    }
   } else if (reversedCount === 1) {
-    interpretation += "Une carte inversée signale un point d'attention dans votre parcours. Prenez le temps d'explorer ce blocage spécifique — il contient une clé importante pour l'évolution de vos relations. Le reste du tirage est encourageant.";
+    interpretation += "Deux cartes à l'endroit et une carte inversée dessinent un tableau globalement positif, avec un point d'attention important. ";
+    if (theme === "sentimental") {
+      interpretation += "Sur le plan amoureux, l'essentiel est là : de l'élan, de la sincérité et un vrai potentiel. La carte inversée met simplement en lumière un aspect de votre vie sentimentale qui mérite d'être exploré plus en profondeur — un blocage ancien, une peur non exprimée, ou un besoin que vous n'osez pas formuler. C'est justement en éclairant cette zone d'ombre que vous pourrez débloquer une énergie positive considérable dans votre vie amoureuse.";
+    } else if (theme === "rupture") {
+      interpretation += "Votre processus de guérison avance, mais un aspect spécifique demande encore de l'attention. La carte inversée pointe vers une blessure ou une croyance qui vous retient. En l'identifiant et en la travaillant, vous accélérerez considérablement votre renaissance sentimentale.";
+    } else {
+      interpretation += "La carte inversée signale un point d'attention qui mérite d'être exploré avec bienveillance. C'est une invitation à approfondir votre compréhension de cette dynamique spécifique — elle contient une clé importante pour votre épanouissement.";
+    }
   } else if (reversedCount === 2) {
-    interpretation += "Deux cartes inversées suggèrent des tensions ou des résistances à travailler. C'est une invitation à l'introspection et au dialogue. Des ajustements dans votre manière d'interagir avec vos proches sont nécessaires pour retrouver l'harmonie.";
+    interpretation += "Deux cartes inversées révèlent des tensions intérieures ou des résistances qui influencent vos relations. Mais ne vous découragez pas : cette configuration est avant tout une invitation à l'introspection. ";
+    if (theme === "sentimental") {
+      interpretation += "En matière de sentiments, ces tensions cachent souvent des blessures anciennes qui se rejouent dans le présent. Des schémas relationnels hérités de votre histoire personnelle — peut-être même de votre enfance — influencent inconsciemment vos choix amoureux. La bonne nouvelle, c'est que cette prise de conscience est le premier pas vers la guérison. En comprenant ces mécanismes, vous vous donnez les moyens de construire des relations plus saines et plus épanouissantes.";
+    } else if (theme === "rupture") {
+      interpretation += "Cette période de turbulence est intense, mais elle porte en elle les graines d'une transformation profonde. Chaque épreuve relationnelle est une opportunité de mieux vous connaître et de redéfinir ce que vous voulez vraiment dans votre vie affective.";
+    } else {
+      interpretation += "Ces résistances sont une invitation à l'introspection et au dialogue. Des ajustements dans votre manière de communiquer et d'interagir sont nécessaires pour retrouver l'harmonie. Chaque défi est une opportunité de croissance.";
+    }
   } else {
-    interpretation += "Les trois cartes inversées révèlent une période de profonde remise en question. C'est un moment charnière qui demande du courage et de l'honnêteté envers vous-même. Un accompagnement personnalisé pourrait vous aider à traverser cette phase de transformation.";
+    interpretation += "Les trois cartes inversées indiquent une période de profonde remise en question. C'est un moment charnière dans votre vie, qui demande du courage et beaucoup de bienveillance envers vous-même. ";
+    if (theme === "sentimental") {
+      interpretation += "Sur le plan sentimental, vous traversez peut-être une nuit obscure de l'âme — un moment où tout semble bloqué ou douloureux. Mais rappelez-vous : c'est dans les moments les plus sombres que la lumière se prépare. Cette période de questionnement intense est en réalité le signe que vous êtes prêt(e) pour un changement majeur dans votre vie amoureuse. Vous ne restez pas bloqué(e) — vous êtes en pleine transformation.";
+    } else if (theme === "rupture") {
+      interpretation += "La douleur que vous traversez est réelle et mérite d'être pleinement reconnue. Mais ce tirage montre aussi que derrière cette souffrance se cache une transformation puissante. Vous êtes en train de vous reconstruire, même si vous ne le sentez pas encore. Un jour prochain, vous regarderez en arrière et vous comprendrez que cette épreuve était nécessaire pour devenir la personne que vous êtes destiné(e) à être.";
+    } else {
+      interpretation += "Cette configuration demande un accompagnement plus approfondi pour dénouer les fils de votre situation. Les cartes inversées ne sont jamais une condamnation — elles sont une invitation à creuser plus profondément pour trouver les clés de votre épanouissement.";
+    }
   }
-  
+
+  interpretation += "\n\n---\n\n";
+  interpretation += "Ce tirage vous donne un premier éclairage, mais les cartes ont encore beaucoup à révéler. Chaque tirage est une porte d'entrée vers une compréhension plus profonde de vous-même et de vos relations. ";
+  interpretation += "Pour une interprétation complète et personnalisée — en croisant la cartomancie avec votre profil numérologique — une consultation privée avec Philippe Niard vous apportera des réponses bien plus précises et adaptées à votre situation unique.";
+
   return interpretation;
 }
 
