@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { useState } from "react";
-import { Menu, X, Clock } from "lucide-react";
+import { Menu, X, Clock, Youtube } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -51,6 +51,16 @@ export default function Navigation() {
                 )} />
               </Link>
             ))}
+            <a
+              href="https://www.youtube.com/@philippe8885"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-red-500 transition-colors"
+              data-testid="link-youtube-nav"
+              title="Chaîne YouTube"
+            >
+              <Youtube className="w-5 h-5" />
+            </a>
             <Link href="/booking">
               <button data-testid="button-book-session" className="px-6 py-2 rounded-full border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300 font-medium">
                 Prendre rendez-vous

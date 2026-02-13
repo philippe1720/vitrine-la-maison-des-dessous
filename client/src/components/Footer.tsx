@@ -44,7 +44,7 @@ export default function Footer() {
           <div>
             <h4 className="font-serif text-lg font-semibold mb-6 text-foreground">Me contacter</h4>
             <div className="flex flex-wrap gap-3 mb-6">
-              <a href="https://youtube.com/@lesportesdutemps-111" target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-white/5 hover:bg-primary/20 hover:text-primary transition-all" data-testid="link-youtube">
+              <a href="https://www.youtube.com/@philippe8885" target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-white/5 hover:bg-primary/20 hover:text-primary transition-all" data-testid="link-youtube">
                 <Youtube className="w-5 h-5" />
               </a>
               <a href="#" className="p-2 rounded-full bg-white/5 hover:bg-primary/20 hover:text-primary transition-all" data-testid="link-instagram">
@@ -58,6 +58,20 @@ export default function Footer() {
               </a>
             </div>
           </div>
+        </div>
+
+        <div className="border-t border-white/5 pt-8 pb-8 text-center">
+          <h4 className="font-serif text-lg font-semibold mb-3 text-foreground">Retrouvez-moi en vidéo</h4>
+          <a
+            href="https://www.youtube.com/@philippe8885"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
+            data-testid="link-youtube-footer"
+          >
+            <Youtube className="w-4 h-4" />
+            Chaîne YouTube Officielle - Les Portes du Temps
+          </a>
         </div>
         
         <div className="border-t border-white/5 pt-8 text-center text-xs text-muted-foreground">
