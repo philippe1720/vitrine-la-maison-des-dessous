@@ -9,8 +9,8 @@ import { updateSEO } from "@/lib/seo";
 export default function About() {
   useEffect(() => {
     updateSEO(
-      "Philippe Niard — Coach en Numérologie Humaniste, Cartomancie & Stabilité Couple et Familial",
-      "Découvrez le parcours de Philippe Niard, coach spécialisé en numérologie humaniste et cartomancie. Accompagnement vers la stabilité du couple et de la famille grâce à un coaching bienveillant et personnalisé."
+      "Philippe Niard — Coach Relationnel, Numérologie Stratégique & PNL | Les Portes du Temps",
+      "Découvrez le parcours de Philippe Niard, coach professionnel spécialisé en relations conjugales et familiales. Approche basée sur la numérologie, les neurosciences et la PNL. Loin de la voyance."
     );
   }, []);
 

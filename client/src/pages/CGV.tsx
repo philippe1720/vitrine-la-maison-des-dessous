@@ -7,8 +7,8 @@ import { updateSEO } from "@/lib/seo";
 export default function CGV() {
   useEffect(() => {
     updateSEO(
-      "Conditions Générales de Vente — Numérologie, Cartomancie & Coaching | Les Portes du Temps 888",
-      "Consultez les conditions générales de vente de Les Portes du Temps 888. Informations sur le coaching couple et familial, la numérologie, la cartomancie, les tarifs, la politique d'annulation et la stabilité de vos droits."
+      "Conditions Générales de Vente — Coaching & Numérologie | Les Portes du Temps",
+      "Consultez les conditions générales de vente de Les Portes du Temps. Informations sur le coaching conjugal et familial, le profilage numérologique, les tarifs et la politique d'annulation."
     );
   }, []);
 

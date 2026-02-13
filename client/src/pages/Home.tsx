@@ -16,8 +16,8 @@ import { updateSEO } from "@/lib/seo";
 export default function Home() {
   useEffect(() => {
     updateSEO(
-      "Les Portes du Temps 888 — Numérologie, Cartomancie & Coaching Couple et Familial | Philippe Niard",
-      "Découvrez la numérologie humaniste et la cartomancie avec Philippe Niard. Coaching personnalisé pour retrouver stabilité et harmonie dans votre couple et votre vie familiale. Consultations en ligne."
+      "Les Portes du Temps - Coaching Relationnel & Numérologie Stratégique par Philippe Niard",
+      "Coaching familial et conjugal basé sur les neurosciences, la PNL et la Numérologie. Comprenez vos blocages et améliorez votre communication (CNV). Une approche psychologique et concrète, loin de la voyance."
     );
   }, []);
   const { data: services, isLoading: isLoadingServices } = useServices();
@@ -46,16 +46,16 @@ export default function Home() {
             transition={{ duration: 1 }}
           >
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/10 text-primary mb-8 backdrop-blur-sm">
-              <Sparkles className="w-4 h-4" />
-              <span className="text-sm font-medium tracking-wide">Numérologie Humaniste & Coaching Relationnel</span>
+              <Brain className="w-4 h-4" />
+              <span className="text-sm font-medium tracking-wide">Coaching Relationnel & Numérologie Stratégique</span>
             </div>
             
-            <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold mb-8 leading-tight">
-              Les Portes du <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-amber-200 to-primary">Temps 888</span>
+            <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl font-bold mb-8 leading-tight">
+              Retrouvez l'harmonie dans votre foyer grâce au <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-amber-200 to-primary">profilage numérologique</span>
             </h1>
             
             <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-10 leading-relaxed">
-              Je suis Philippe Niard, coach en relations conjugales et familiales. À travers la numérologie humaniste — une approche qui intègre la psychologie — je vous aide à comprendre vos dynamiques relationnelles et à construire des liens plus harmonieux.
+              Je suis Philippe Niard, coach professionnel spécialisé en relations conjugales et familiales. J'utilise la numérologie, la PNL et les neurosciences comme outils de profilage psychologique pour identifier vos blocages inconscients et améliorer concrètement votre communication.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -97,31 +97,31 @@ export default function Home() {
               viewport={{ once: true }}
             >
               <h2 className="font-serif text-4xl md:text-5xl font-bold mb-6">
-                Comprendre vos <span className="text-primary">Relations</span> par les Nombres
+                Identifiez vos <span className="text-primary">blocages relationnels</span> grâce aux nombres
               </h2>
               <div className="w-20 h-1 bg-primary mb-8" />
               
               <div className="space-y-6 text-muted-foreground leading-relaxed">
                 <p>
-                  La numérologie humaniste n'est pas de la voyance : c'est un outil de connaissance de soi ancré dans la psychologie. En analysant la vibration unique de votre date de naissance, nous révélons vos modes de fonctionnement, vos besoins profonds et vos schémas relationnels.
+                  La numérologie humaniste n'est pas de la voyance : c'est un outil de profilage psychologique concret. En analysant votre date de naissance, nous identifions vos schémas de fonctionnement, vos besoins profonds et les mécanismes inconscients qui influencent vos relations.
                 </p>
                 <p>
-                  Mon approche met l'accent sur les dynamiques conjugales et familiales. Comprendre votre chemin de vie et celui de votre partenaire permet d'éclairer les zones de friction et de découvrir les leviers d'harmonie dans votre couple et votre famille.
+                  Combinée aux techniques de PNL et de Communication Non Violente (CNV), cette approche vous donne des clés concrètes pour désamorcer les conflits, comprendre les réactions de votre partenaire et construire une communication plus fluide au sein de votre couple et de votre famille.
                 </p>
               </div>
               
               <div className="grid grid-cols-3 gap-6 mt-12">
                 <div className="text-center p-4 bg-white/5 rounded-xl border border-white/5">
                   <Heart className="w-8 h-8 text-primary mx-auto mb-3" />
-                  <span className="text-sm font-medium">Couple</span>
+                  <span className="text-sm font-medium">Coaching Couple</span>
                 </div>
                 <div className="text-center p-4 bg-white/5 rounded-xl border border-white/5">
                   <Users className="w-8 h-8 text-primary mx-auto mb-3" />
-                  <span className="text-sm font-medium">Famille</span>
+                  <span className="text-sm font-medium">Coaching Familial</span>
                 </div>
                 <div className="text-center p-4 bg-white/5 rounded-xl border border-white/5">
                   <Brain className="w-8 h-8 text-primary mx-auto mb-3" />
-                  <span className="text-sm font-medium">Psychologie</span>
+                  <span className="text-sm font-medium">PNL & Neurosciences</span>
                 </div>
               </div>
             </motion.div>
@@ -143,9 +143,9 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <span className="text-primary text-sm uppercase tracking-widest font-semibold">Mes Prestations</span>
-            <h2 className="font-serif text-4xl md:text-5xl font-bold mt-3 mb-6">Services d'Accompagnement</h2>
+            <h2 className="font-serif text-4xl md:text-5xl font-bold mt-3 mb-6">Un accompagnement concret et structuré</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Chaque séance est un espace d'écoute et de découverte. À travers la numérologie humaniste et, si vous le souhaitez, le tarot, je vous accompagne vers une meilleure compréhension de vous-même et de vos relations.
+              Chaque séance est un espace d'écoute professionnelle. J'utilise la numérologie, le tarot psychologique et la PNL comme outils de diagnostic pour vous aider à identifier vos blocages et mettre en place des stratégies concrètes d'amélioration.
             </p>
           </div>
           
@@ -203,9 +203,9 @@ export default function Home() {
       <section className="py-24 relative overflow-hidden">
         <div className="absolute inset-0 bg-primary/10" />
         <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
-          <h2 className="font-serif text-4xl md:text-6xl font-bold mb-8">Prêt(e) à mieux comprendre vos relations ?</h2>
+          <h2 className="font-serif text-4xl md:text-6xl font-bold mb-8">Prêt(e) à débloquer votre situation ?</h2>
           <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
-            Vos nombres portent les clés de votre épanouissement conjugal et familial. Ensemble, déchiffrons ce que la numérologie humaniste révèle sur vos liens.
+            Grâce au profilage numérologique et aux techniques de coaching, identifions ensemble les mécanismes qui freinent vos relations et mettons en place des solutions concrètes.
           </p>
           <Link href="/contact">
             <button data-testid="button-book-session-cta" className="px-10 py-5 bg-primary text-primary-foreground text-lg font-bold rounded-full hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 hover:scale-105">

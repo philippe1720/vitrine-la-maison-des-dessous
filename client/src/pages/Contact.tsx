@@ -17,8 +17,8 @@ import { updateSEO } from "@/lib/seo";
 export default function Contact() {
   useEffect(() => {
     updateSEO(
-      "Contact — Numérologie, Cartomancie & Coaching Couple et Familial | Les Portes du Temps 888",
-      "Contactez Philippe Niard pour une consultation en numérologie, cartomancie ou coaching relationnel. Retrouvez stabilité et sérénité dans votre couple et votre vie familiale. Réponse rapide garantie."
+      "Contact — Coaching Relationnel & Numérologie Stratégique | Les Portes du Temps",
+      "Contactez Philippe Niard pour un accompagnement en coaching conjugal, familial ou profilage numérologique. Approche professionnelle basée sur la PNL et les neurosciences."
     );
   }, []);
 

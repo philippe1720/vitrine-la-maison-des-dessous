@@ -17,8 +17,8 @@ const categoryLabels: Record<string, string> = {
 export default function Services() {
   useEffect(() => {
     updateSEO(
-      "Prestations — Numérologie, Cartomancie & Coaching Couple et Familial | Les Portes du Temps 888",
-      "Explorez nos prestations : numérologie humaniste, cartomancie et coaching relationnel pour la stabilité du couple et de la vie familiale. Tarifs et détails de chaque consultation avec Philippe Niard."
+      "Prestations — Coaching Relationnel, Numérologie & Tarologie Psychologique | Les Portes du Temps",
+      "Découvrez nos prestations de coaching conjugal et familial : profilage numérologique, tarologie psychologique, PNL et gestion de conflits. Tarifs et détails avec Philippe Niard."
     );
   }, []);
 
